@@ -1,34 +1,53 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, Syne, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
+import { ThemeProvider } from "@/components/theme-provider";
+import { Toaster } from "sonner";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
 });
 
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+});
+
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-syne",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+});
+
 const siteUrl = "https://aoixsy-portfolio.vercel.app";
 
 export const metadata: Metadata = {
-  title: "AoiXsy | Software Developer",
+  title: "AoiXsy — Flexsy Bilbis | Full-Stack Software Developer",
   description:
-    "Hi, I'm Flexsy Bilbis Triwibowo, a software developer from Indonesia. Explore my projects, skills, and experience in building modern web applications.",
+    "Hi, I'm Flexsy Bilbis Triwibowo (AoiXsy), a full-stack software developer from Indonesia crafting fast, kinetic web and mobile experiences with Next.js, Laravel, and Flutter.",
   keywords: [
     "Flexsy Bilbis",
+    "AoiXsy",
     "Software Developer",
-    "Web Developer",
-    "Portfolio",
+    "Full-Stack Developer",
     "Next.js Developer",
+    "Portfolio",
     "Indonesia",
   ],
   authors: [{ name: "Flexsy Bilbis Triwibowo" }],
   openGraph: {
-    title: "Flexsy Bilbis Triwibowo | Software Developer",
+    title: "AoiXsy — Flexsy Bilbis | Full-Stack Software Developer",
     description:
-      "Explore my projects, skills, and portfolio as a software developer from Indonesia.",
+      "Crafting fast, kinetic web & mobile experiences with Next.js, Laravel, and Flutter.",
     url: siteUrl,
-    siteName: "Flexsy Bilbis Triwibowo Portfolio",
+    siteName: "AoiXsy Portfolio",
     images: [
       {
         url: `${siteUrl}/image.png`,
@@ -42,13 +61,17 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Flexsy Bilbis | Software Developer",
+    title: "AoiXsy — Flexsy Bilbis | Software Developer",
     description:
-      "My portfolio showcasing projects and skills in web development.",
+      "Full-stack software developer from Indonesia building modern web & mobile products.",
     images: [`${siteUrl}/image.png`],
     creator: "@Net40569629",
   },
   metadataBase: new URL(siteUrl),
+  icons: {
+    icon: "/Asset 2@4x.png",
+    apple: "/Asset 2@4x.png",
+  },
   alternates: {
     canonical: siteUrl,
   },
@@ -60,7 +83,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/Asset 2@4x.png" />
         <Script
@@ -70,9 +93,10 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
-              name: "Flexsy Bilbis",
+              name: "Flexsy Bilbis Triwibowo",
+              alternateName: "AoiXsy",
               url: siteUrl,
-              jobTitle: "Software Developer",
+              jobTitle: "Full-Stack Software Developer",
               sameAs: [
                 "https://github.com/bhilbis",
                 "https://www.linkedin.com/in/flexsy-bilbis-triwibowo/",
@@ -81,8 +105,18 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`antialiased ${inter.variable}`}>
-        {children}
+      <body
+        className={`antialiased ${inter.variable} ${plusJakarta.variable} ${syne.variable} ${jetbrainsMono.variable}`}
+      >
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
+          {children}
+          <Toaster position="bottom-right" richColors theme="dark" />
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -1,31 +1,41 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef } from "react";
-import Lenis from 'lenis'
+import { createContext, useContext, useEffect, useState } from "react";
+import Lenis from "lenis";
 
-const LenisContext = createContext(null);
+const LenisContext = createContext<Lenis | null>(null);
 
 export const LenisProvider = ({ children }: { children: React.ReactNode }) => {
-  const lenisRef = useRef(null);
+  const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
 
   useEffect(() => {
-    const lenis = new Lenis();
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    setLenisInstance(lenis);
+
+    let rafId = 0;
     const onAnimationFrame = (time: number) => {
       lenis.raf(time);
-      requestAnimationFrame(onAnimationFrame);
+      rafId = requestAnimationFrame(onAnimationFrame);
     };
-    requestAnimationFrame(onAnimationFrame);
+    rafId = requestAnimationFrame(onAnimationFrame);
 
     return () => {
+      cancelAnimationFrame(rafId);
       lenis.destroy();
+      setLenisInstance(null);
     };
   }, []);
 
   return (
-    <LenisContext.Provider value={lenisRef.current}>
+    <LenisContext.Provider value={lenisInstance}>
       {children}
     </LenisContext.Provider>
   );
 };
 
-export const useLenis = () => useContext(LenisContext)
+export const useLenis = () => useContext(LenisContext);

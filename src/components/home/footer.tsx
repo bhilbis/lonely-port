@@ -1,83 +1,140 @@
-import { Github, Linkedin, Mail, ArrowUpRight } from "lucide-react"
+"use client";
 
-const columns = [
-  {
-    heading: "Connect",
-    links: [
-      { label: "GitHub", href: "https://github.com/bhilbis", icon: Github },
-      // { label: "Twitter / X", href: "https://x.com", icon: Twitter },
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/flexsy-bilbis-triwibowo/", icon: Linkedin },
-    ],
-  },
-  {
-    heading: "Contact",
-    links: [
-      { label: "bhilbis123@gmail.com", href: "mailto:bhilbis123@gmail.com", icon: Mail },
-      { label: "Book a call", href: "#", icon: ArrowUpRight },
-    ],
-  },
-  {
-    heading: "Elsewhere",
-    links: [
-      { label: "Read.cv", href: "#", icon: ArrowUpRight },
-      { label: "Layers", href: "#", icon: ArrowUpRight },
-    ],
-  },
-]
+import React, { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "motion/react";
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from "lucide-react";
+import { toast } from "sonner";
+import { Magnetic } from "@/components/ui/magnetic";
+import { KineticText } from "@/components/ui/kinetic-text";
+import { socialLinks } from "@/lib/data";
 
 export function Footer() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(socialLinks.email);
+      setCopied(true);
+      toast.success("Email copied");
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error("Failed to copy email");
+    }
+  };
+
   return (
     <footer
-      className="fixed inset-x-0 bottom-0 z-0 border-t border-border bg-gradient-to-b from-background to-muted/30 px-6 pb-12 pt-20 transition-colors"
+      id="contact"
+      className="relative overflow-hidden border-t border-border/70 bg-card/30 pt-20 pb-12"
     >
-      <div className="mx-auto w-full max-w-7xl">
-        {/* Reveal label */}
-        <p className="mb-12 text-center font-mono text-[11px] tracking-[0.3em] uppercase text-muted-foreground/60">
-          You found it
-        </p>
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6 }}
+          className="mb-16 flex flex-col items-start justify-between gap-8 rounded-3xl border border-border/80 bg-background/60 p-8 backdrop-blur-xl sm:p-12 lg:flex-row lg:items-end"
+        >
+          <div className="max-w-xl">
+            <span className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
+              Contact
+            </span>
+            <h2 className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl">
+              <KineticText
+                words={[
+                  { text: "Let's" },
+                  { text: "work" },
+                  { text: "together.", highlight: true },
+                ]}
+              />
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Reach out for freelance projects, collaborations, or software
+              developer roles.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-3">
-          {columns.map((col) => (
-            <div key={col.heading} className="flex flex-col gap-4">
-              <p className="font-mono text-[11px] tracking-[0.25em] uppercase text-muted-foreground/70">
-                {col.heading}
-              </p>
-              <ul className="flex flex-col gap-3" role="list">
-                {col.links.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      target={link.href.startsWith("http") ? "_blank" : undefined}
-                      rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="group inline-flex items-center gap-2 text-sm text-foreground/70 transition-colors duration-200 hover:text-foreground"
-                    >
-                      <link.icon className="h-3.5 w-3.5" strokeWidth={1.5} />
-                      <span>{link.label}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Magnetic strength={0.22}>
+              <Link
+                href="/connect-withme"
+                className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background transition-transform hover:scale-[1.02]"
+              >
+                <span>Get in touch</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </Magnetic>
 
-        {/* Bottom line with shimmer "Built by AoiXsy" */}
-        <div className="mt-16 flex items-center justify-between">
-          <p
-            className="font-mono text-[11px] animate-shimmer bg-clip-text text-transparent"
-            style={{
-              backgroundImage:
-                "linear-gradient(90deg, color-mix(in oklch, var(--foreground) 40%, transparent) 0%, var(--foreground) 50%, color-mix(in oklch, var(--foreground) 40%, transparent) 100%)",
-              backgroundSize: "200% auto",
-            }}
-          >
-            Built by AoiXsy
-          </p>
-          <p className="font-mono text-[11px] text-muted-foreground/60">
-            {"\u00A9 2026"}
-          </p>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border/80 bg-card/70 px-5 py-3.5 font-mono text-xs font-medium text-foreground transition-colors hover:border-foreground/30"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5 text-muted-foreground" />
+                  <span>{socialLinks.email}</span>
+                </>
+              )}
+            </button>
+          </div>
+        </motion.div>
+
+        <div className="flex flex-col items-start justify-between gap-6 border-t border-border/60 pt-8 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-2.5">
+            <Image
+              src="/Asset 2@4x.png"
+              alt="AoiXsy Icon"
+              width={20}
+              height={20}
+              className="h-5 w-5 object-contain"
+            />
+            <span className="font-display text-sm font-bold">AoiXsy</span>
+            <span className="text-muted-foreground/40">•</span>
+            <span className="font-mono text-xs text-muted-foreground">
+              Flexsy Bilbis Triwibowo
+            </span>
+          </div>
+
+          <div className="flex items-center gap-5 text-xs text-muted-foreground">
+            <a
+              href={socialLinks.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+            >
+              <Github className="h-3.5 w-3.5" />
+              <span>GitHub</span>
+            </a>
+            <a
+              href={socialLinks.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+            >
+              <Linkedin className="h-3.5 w-3.5" />
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href={`mailto:${socialLinks.email}`}
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              <span>Email</span>
+            </a>
+            <span className="font-mono text-[11px] text-muted-foreground/60">
+              © 2026
+            </span>
+          </div>
         </div>
       </div>
     </footer>
-  )
+  );
 }

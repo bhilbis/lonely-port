@@ -1,8 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client"
 import React, { createContext, useContext, useState, useEffect, useMemo, ReactNode } from 'react';
-import { useMediaQuery } from '@uidotdev/usehooks';
-import { allProjects, categories, techStacks } from '@/lib/data';
+import { allProjects, categories } from '@/lib/data';
+
+const techStacks: { id: string; label: string; color: string }[] = [
+  { id: 'all', label: 'All Tech', color: 'from-gray-400 to-gray-600' },
+];
 
 type ProjectContextType = {
   activeProject: number;
@@ -30,15 +33,21 @@ export const ProjectProvider = ({ children }: { children: ReactNode }) => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedTech, setSelectedTech] = useState('all');
   const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false);
-  const isMobile = useMediaQuery('(max-width: 768px)');
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)');
+    setIsMobile(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const filteredProjects = useMemo(() => {
     return allProjects.filter(project => {
       const categoryMatch = selectedCategory === 'all' || project.category === selectedCategory;
       const techMatch = selectedTech === 'all' || 
-        (Array.isArray(project.primaryTech) 
-          ? project.primaryTech.includes(selectedTech) 
-          : project.primaryTech === selectedTech)
+        project.tech.some((t) => t.toLowerCase() === selectedTech.toLowerCase());
       return categoryMatch && techMatch;
     });
   }, [selectedCategory, selectedTech]);
@@ -61,11 +70,7 @@ export const ProjectProvider = ({ children }: { children: ReactNode }) => {
       const categoryMatch = selectedCategory === 'all' || project.category === selectedCategory;
       if (!categoryMatch) return;
 
-      const techs = Array.isArray(project.primaryTech)
-        ? project.primaryTech
-        : [project.primaryTech];
-
-      techs.forEach((tech) => validTechSet.add(tech));
+      project.tech.forEach((tech) => validTechSet.add(tech.toLowerCase()));
     });
 
     return techStacks.filter((stack) => 
@@ -79,11 +84,7 @@ export const ProjectProvider = ({ children }: { children: ReactNode }) => {
     allProjects.forEach(project => {
         if (selectedCategory !== 'all' && project.category !== selectedCategory) return;
 
-        if (Array.isArray(project.primaryTech)) {
-          project.primaryTech.forEach(tech => validPrimaryTechs.add(tech));
-        } else {
-          validPrimaryTechs.add(project.primaryTech);
-        }
+        project.tech.forEach((tech) => validPrimaryTechs.add(tech.toLowerCase()));
     });
 
     if (selectedTech !== 'all' && !validPrimaryTechs.has(selectedTech)) {
