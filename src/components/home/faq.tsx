@@ -1,86 +1,77 @@
 "use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Minus, Plus } from 'lucide-react';
-
-const faqItems = [
-  {
-    question: "What services do you offer?",
-    answer: "I offer full-stack web development services including frontend development with React/Next.js, backend development with Node.js, and database design. I specialize in creating responsive, accessible, and performant web applications."
-  },
-  {
-    question: "Do you offer maintenance after the project is complete?",
-    answer: "Yes, I offer ongoing maintenance and support packages to ensure your website or application continues to run smoothly. This includes regular updates, security patches, and addressing any issues that may arise."
-  },
-  {
-    question: "What technologies do you work with?",
-    answer: "I work with modern web technologies including React, Next.js, TypeScript, Node.js, Express, MongoDB, PostgreSQL, and various CSS frameworks like Tailwind CSS. I'm always learning new technologies to stay current with industry trends."
-  },
-  {
-    question: "How do we get started working together?",
-    answer: "Getting started is easy! Just reach out through the contact link below or email me directly. I'll schedule an initial consultation to discuss your project requirements, timeline, and budget."
-  }
-];
+import React from "react";
+import { motion } from "motion/react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { KineticText } from "@/components/ui/kinetic-text";
+import { Minus, Plus } from "lucide-react";
+import { faqItems } from "@/lib/data";
 
 export function FAQ() {
   return (
-    <section id="faq" className="relative w-full scroll-mt-28 py-20 sm:py-24 lg:py-28">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className='flex w-full items-center justify-center'>
-            <div className="mb-4 flex items-center gap-2 rounded-full border border-black/10 bg-black/5 px-4 py-2 text-center backdrop-blur-sm dark:border-white/10 dark:bg-white/5 sm:mb-6">
-                <span className="text-md font-medium text-black/80 dark:text-white/80"><span className='text-lg'>🗨️</span> FAQ</span>
-            </div>
-        </div>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="mb-12 text-center"
-        >
-          <h2 className="mb-4 text-4xl font-bold md:text-5xl">Frequently Asked Questions</h2>
-          <p className="mx-auto max-w-3xl text-lg text-gray-700 dark:text-gray-300">
-            Here are answers to some common questions about my services and process.
-            If you don&apos;t see your question here, feel free to reach out directly.
-          </p>
-        </motion.div>
+    <section id="faq" className="relative scroll-mt-24 py-24 sm:py-28">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.35fr]">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6 }}
+            className="lg:sticky lg:top-28 lg:h-fit"
+          >
+            <span className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
+              FAQ
+            </span>
+            <h2 className="font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+              <KineticText
+                words={[
+                  { text: "Common" },
+                  { text: "Questions", highlight: true },
+                ]}
+              />
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Quick details on my stack, availability, and project timeline.
+            </p>
+          </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="w-full"
-        >
-          <Accordion type="single" collapsible>
-            {faqItems.map((item, index) => (
-              <AccordionItem key={index} value={`item-${index}`} className="group border-b">
-                <AccordionTrigger className="py-6 text-left text-2xl font-semibold hover:no-underline">
-                  <span>
-                      {item.question}
-                  </span>
-                  <div className="relative flex h-6 w-6 items-center justify-center hover:cursor-pointer">
-                      <Plus className="absolute h-5 w-5 transition-transform duration-300 group-data-[state=open]:rotate-90 group-data-[state=open]:opacity-0" />
-                      <Minus className="absolute h-5 w-5 transition-transform duration-300 group-data-[state=closed]:-rotate-90 group-data-[state=closed]:opacity-0 group-data-[state=open]:rotate-0" />
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="text-lg">
-                  {Array.isArray(item.answer) ? (
-                      <ul className="list-disc space-y-2 pl-6">
-                      {item.answer.map((point, i) => (
-                          <li key={i}>{point}</li>
-                      ))}
-                      </ul>
-                  ) : (
-                      item.answer
-                  )}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <Accordion
+              type="single"
+              collapsible
+              className="divide-y divide-border/70 border-y border-border/70"
+            >
+              {faqItems.map((item, index) => (
+                <AccordionItem
+                  key={item.question}
+                  value={`item-${index}`}
+                  className="group border-none"
+                >
+                  <AccordionTrigger className="cursor-pointer py-6 text-left text-lg font-semibold tracking-tight hover:no-underline sm:text-xl [&>svg]:hidden">
+                    <span className="pr-4">{item.question}</span>
+                    <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border/80 bg-card/60">
+                      <Plus className="h-3.5 w-3.5 transition-transform duration-300 group-data-[state=open]:rotate-90 group-data-[state=open]:opacity-0" />
+                      <Minus className="absolute h-3.5 w-3.5 opacity-0 transition-transform duration-300 group-data-[state=open]:opacity-100" />
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-6 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    {item.answer}
                   </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </motion.div>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

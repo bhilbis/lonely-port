@@ -1,14 +1,17 @@
 "use client";
 
-import React from 'react';
-import { useIsClient } from "@uidotdev/usehooks"
+import React, { useEffect, useState } from "react";
 
 type ClientOnlyProps = {
   children: React.ReactNode;
 };
 
 export const ClientOnly: React.FC<ClientOnlyProps> = ({ children }) => {
-  const isClient = useIsClient();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   return isClient ? <>{children}</> : null;
 };
