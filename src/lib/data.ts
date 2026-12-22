@@ -203,4 +203,5 @@ export const socialLinks = {
   email: "bhilbis123@gmail.com",
   github: "https://github.com/bhilbis",
   linkedin: "https://www.linkedin.com/in/flexsy-bilbis-triwibowo/",
+  instagram: "https://www.instagram.com/heyflexsy/",
 };

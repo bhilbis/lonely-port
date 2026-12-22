@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans, Syne, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
@@ -27,35 +27,42 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const siteUrl = "https://aoixsy-portfolio.vercel.app";
+const siteTitle = "AoiXsy — Flexsy Bilbis | Full-Stack Software Developer";
+const siteDescription =
+  "Hi, I'm Flexsy Bilbis Triwibowo (AoiXsy), a full-stack software developer from Indonesia crafting fast, kinetic web and mobile experiences with Next.js, Laravel, and Flutter.";
 
 export const metadata: Metadata = {
-  title: "AoiXsy — Flexsy Bilbis | Full-Stack Software Developer",
-  description:
-    "Hi, I'm Flexsy Bilbis Triwibowo (AoiXsy), a full-stack software developer from Indonesia crafting fast, kinetic web and mobile experiences with Next.js, Laravel, and Flutter.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: siteTitle,
+    template: "%s — AoiXsy",
+  },
+  description: siteDescription,
+  applicationName: "AoiXsy Portfolio",
   keywords: [
     "Flexsy Bilbis",
+    "Flexsy Bilbis Triwibowo",
     "AoiXsy",
+    "heyflexsy",
     "Software Developer",
     "Full-Stack Developer",
     "Next.js Developer",
+    "Flutter Developer",
     "Portfolio",
     "Indonesia",
   ],
-  authors: [{ name: "Flexsy Bilbis Triwibowo" }],
+  authors: [{ name: "Flexsy Bilbis Triwibowo", url: siteUrl }],
+  creator: "Flexsy Bilbis Triwibowo",
+  publisher: "Flexsy Bilbis Triwibowo",
+  category: "technology",
+  // favicon.ico, icon.png, apple-icon.png, opengraph-image and twitter-image
+  // live in src/app and are picked up automatically by Next.js.
   openGraph: {
-    title: "AoiXsy — Flexsy Bilbis | Full-Stack Software Developer",
+    title: siteTitle,
     description:
       "Crafting fast, kinetic web & mobile experiences with Next.js, Laravel, and Flutter.",
     url: siteUrl,
     siteName: "AoiXsy Portfolio",
-    images: [
-      {
-        url: `${siteUrl}/image.png`,
-        width: 1200,
-        height: 630,
-        alt: "Flexsy Bilbis Portfolio",
-      },
-    ],
     locale: "en_US",
     type: "website",
   },
@@ -64,17 +71,26 @@ export const metadata: Metadata = {
     title: "AoiXsy — Flexsy Bilbis | Software Developer",
     description:
       "Full-stack software developer from Indonesia building modern web & mobile products.",
-    images: [`${siteUrl}/image.png`],
     creator: "@Net40569629",
   },
-  metadataBase: new URL(siteUrl),
-  icons: {
-    icon: "/Asset 2@4x.png",
-    apple: "/Asset 2@4x.png",
-  },
   alternates: {
-    canonical: siteUrl,
+    canonical: "/",
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  formatDetection: {
+    telephone: false,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0a0c12" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f8fa" },
+  ],
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({
@@ -85,7 +101,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/Asset 2@4x.png" />
         <Script
           id="ld-json"
           type="application/ld+json"
@@ -97,9 +112,11 @@ export default function RootLayout({
               alternateName: "AoiXsy",
               url: siteUrl,
               jobTitle: "Full-Stack Software Developer",
+              image: `${siteUrl}/logo-mark.png`,
               sameAs: [
                 "https://github.com/bhilbis",
                 "https://www.linkedin.com/in/flexsy-bilbis-triwibowo/",
+                "https://www.instagram.com/heyflexsy/",
               ],
             }),
           }}
