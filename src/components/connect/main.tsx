@@ -1,77 +1,63 @@
 "use client";
 import { Instagram, Linkedin, Github, MoveUpRight, MapPin, Sparkles, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
-import { useThemeStore } from "@/context/theme-context";
+import { useEffect, useState } from "react";
+import { useTheme } from "next-themes";
 import Image from "next/image";
+import { socialLinks } from "@/lib/data";
 
-const Particle = ({ delay = 0 }) => {
-  const [position, setPosition] = useState({
-    x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 800),
-    y: Math.random() * (typeof window !== 'undefined' ? window.innerHeight : 600),
-  });
+/*
+ * Background notes (flicker fix):
+ * - Particles used Math.random() during render, so the server HTML never matched
+ *   the client and React re-rendered the whole page after load (a visible flash).
+ *   Positions are now fixed per index, so server and client agree.
+ * - Orbs used to pulse opacity, scale and rotate behind a backdrop-blur card,
+ *   which makes browsers repaint the blur every frame and flicker. They now only
+ *   drift with a GPU transform and keep a constant opacity.
+ */
+const PARTICLES = Array.from({ length: 16 }, (_, i) => ({
+  left: (i * 37 + 11) % 100,
+  top: (i * 53 + 7) % 100,
+  duration: 14 + (i % 5) * 3,
+  delay: -(i * 1.7),
+}));
 
-  useEffect(() => {
-    const updatePosition = () => {
-      if (typeof window !== 'undefined') {
-        setPosition({
-          x: Math.random() * window.innerWidth,
-          y: Math.random() * window.innerHeight,
-        });
-      }
-    };
-
-    const interval = setInterval(updatePosition, 8000 + Math.random() * 4000);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0 }}
-      animate={{ 
-        opacity: [0, 1, 0],
-        scale: [0, 1, 0],
-        x: position.x,
-        y: position.y,
-      }}
-      transition={{
-        duration: 8,
-        delay,
-        repeat: Infinity,
-        ease: "easeInOut"
-      }}
-      className="absolute w-1 h-1 bg-blue-400 dark:bg-blue-300 rounded-full blur-sm pointer-events-none"
-    />
-  );
-};
+const Particles = () => (
+  <div aria-hidden className="absolute inset-0 overflow-hidden">
+    {PARTICLES.map((p, i) => (
+      <span
+        key={i}
+        className="connect-particle absolute h-1 w-1 rounded-full bg-blue-400/60 dark:bg-blue-300/50"
+        style={{
+          left: `${p.left}%`,
+          top: `${p.top}%`,
+          animationDuration: `${p.duration}s`,
+          animationDelay: `${p.delay}s`,
+        }}
+      />
+    ))}
+  </div>
+);
 
 const FloatingOrb = ({ size = "w-32 h-32", delay = 0, className = "" }) => {
   return (
-    <motion.div
-      initial={{ opacity: 0.3, scale: 0.8 }}
-      animate={{ 
-        opacity: [0.3, 0.6, 0.3],
-        scale: [0.8, 1.2, 0.8],
-        rotate: 360,
-      }}
-      transition={{
-        duration: 10,
-        delay,
-        repeat: Infinity,
-        ease: "easeInOut"
-      }}
-      className={`absolute ${size} rounded-full blur-3xl pointer-events-none ${className}`}
+    <div
+      aria-hidden
+      style={{ animationDelay: `${-delay}s` }}
+      className={`connect-orb absolute ${size} rounded-full blur-3xl opacity-40 dark:opacity-30 pointer-events-none ${className}`}
     />
   );
 };
 
 const ConnectWithMe = () => {
-  const { theme } = useThemeStore();
-  const isDark = theme === 'dark';
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const isDark = !mounted || resolvedTheme !== "light";
 
   return (
     <div className="min-h-screen w-full relative overflow-hidden bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-100 dark:from-neutral-900 dark:via-blue-950 dark:to-indigo-950">
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 [contain:paint]">
         <FloatingOrb 
           size="w-64 h-64" 
           delay={0} 
@@ -93,9 +79,7 @@ const ConnectWithMe = () => {
           className="bottom-10 right-1/3 bg-gradient-to-r from-yellow-400 to-orange-500 dark:from-yellow-600 dark:to-orange-700" 
         />
 
-        {Array.from({ length: 20 }).map((_, i) => (
-          <Particle key={i} delay={i * 0.5} />
-        ))}
+        <Particles />
 
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:50px_50px] dark:bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)]" />
       </div>
@@ -107,7 +91,7 @@ const ConnectWithMe = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="w-full max-w-md"
         >
-          <div className="backdrop-blur-xl bg-white/20 dark:bg-black/20 border border-white/20 dark:border-white/10 rounded-3xl p-8 shadow-2xl">
+          <div className="backdrop-blur-xl bg-white/40 dark:bg-black/30 border border-white/20 dark:border-white/10 rounded-3xl p-8 shadow-2xl">
             
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
@@ -119,7 +103,7 @@ const ConnectWithMe = () => {
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 className="relative"
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full blur-lg opacity-75 animate-pulse" />
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full blur-lg opacity-60" />
                 <div className="relative w-24 h-24 rounded-full border-2 border-white/30 dark:border-white/20 shadow-xl overflow-hidden">
                   <div className="w-full h-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white text-2xl font-bold">
                     <Image src="/31.webp" alt="Profile" width={96} height={96} />
@@ -161,7 +145,7 @@ const ConnectWithMe = () => {
                 className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400"
               >
                 <div className={`w-2 h-2 rounded-full ${isDark ? 'bg-blue-400' : 'bg-yellow-400'}`} />
-                <span>{isDark ? 'Dark' : 'Light'} Mode</span>
+                <span suppressHydrationWarning>{isDark ? 'Dark' : 'Light'} Mode</span>
               </motion.div>
             </motion.div>
 
@@ -169,21 +153,21 @@ const ConnectWithMe = () => {
               <SocialLink
                 icon={<Linkedin size={20} />}
                 label="LinkedIn"
-                href="https://www.linkedin.com/in/flexsy-bilbis-triwibowo/"
+                href={socialLinks.linkedin}
                 delay={0.7}
                 color="from-blue-500 to-blue-600"
               />
               <SocialLink
                 icon={<Instagram size={20} />}
                 label="Instagram"
-                href="https://www.instagram.com/net_flxsy/"
+                href={socialLinks.instagram}
                 delay={0.8}
                 color="from-pink-500 to-purple-600"
               />
               <SocialLink
                 icon={<Github size={20} />}
                 label="GitHub"
-                href="https://github.com/bhilbis"
+                href={socialLinks.github}
                 delay={0.9}
                 color="from-gray-600 to-gray-800 dark:from-gray-400 dark:to-gray-600"
               />
@@ -213,10 +197,7 @@ const ConnectWithMe = () => {
                 {[...Array(5)].map((_, i) => (
                   <motion.div
                     key={i}
-                    animate={{ 
-                      scale: [1, 1.2, 1],
-                      opacity: [0.5, 1, 0.5] 
-                    }}
+                    animate={{ y: [0, -3, 0] }}
                     transition={{ 
                       duration: 2,
                       delay: i * 0.2,

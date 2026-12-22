@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import "@/app/globals.css";
 import NavDown from "@/components/connect/nav-down";
-import { ThemeInitializer } from "@/context/theme-context";
 
 export const metadata: Metadata = {
   title: "Connect With Me",
-  description: "Connect with me on Social Media",
+  description:
+    "Find Flexsy Bilbis (AoiXsy) on LinkedIn, Instagram (@heyflexsy) and GitHub.",
+  alternates: { canonical: "/connect-withme" },
 };
 
 export default function ConnectLayout({
@@ -15,7 +16,6 @@ export default function ConnectLayout({
 }>) {
   return (
     <div>
-      <ThemeInitializer />
       <NavDown/>
       {children}
     </div>
