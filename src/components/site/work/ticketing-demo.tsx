@@ -15,7 +15,7 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
-import { BrowserFrame } from "./device-frames";
+import { BrowserFrame, Stage, StageControls, StageTab } from "./frames";
 
 /**
  * A small, clickable recreation of TravelLink (the UKK ticketing app):
@@ -71,89 +71,72 @@ export function TicketingDemo() {
   const current = views.find((v) => v.id === view)!;
   const train = schedules.find((s) => s.id === picked) ?? schedules[1];
 
+  const running = auto && inView && !reduceMotion;
+
   return (
     <div ref={rootRef} className="w-full">
-      <BrowserFrame url={current.url}>
-        <div className="relative h-[400px] overflow-hidden sm:h-[420px]">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={view}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-0"
-            >
-              {view === "search" && (
-                <SearchView
-                  mode={mode}
-                  setMode={(m) => {
-                    setAuto(false);
-                    setMode(m);
-                  }}
-                  picked={picked}
-                  onPick={(id) => {
-                    setPicked(id);
-                    go("seat");
-                  }}
-                />
-              )}
-              {view === "seat" && (
-                <SeatView
-                  train={train}
-                  seat={seat}
-                  onSeat={(s) => {
-                    setAuto(false);
-                    setSeat(s);
-                  }}
-                  onNext={() => go("ticket")}
-                />
-              )}
-              {view === "ticket" && <TicketView train={train} seat={seat} />}
-              {view === "admin" && <AdminView />}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </BrowserFrame>
-
-      {/* Flow steps under the frame */}
-      <div className="mt-4 grid grid-cols-4 gap-2" role="tablist" aria-label="Ticketing App demo screens">
-        {views.map((v, i) => {
-          const active = v.id === view;
-          return (
-            <button
-              key={v.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => go(v.id)}
-              className="group cursor-pointer text-left"
-            >
-              <span className="relative block h-[2px] w-full overflow-hidden rounded-full bg-border">
-                {active && (
-                  <motion.span
-                    key={`${v.id}-${auto && inView && !reduceMotion}`}
-                    className="absolute inset-y-0 left-0 bg-brand"
-                    initial={{ width: auto && inView && !reduceMotion ? "0%" : "100%" }}
-                    animate={{ width: "100%" }}
-                    transition={{
-                      duration: auto && inView && !reduceMotion ? AUTO_MS / 1000 : 0,
-                      ease: "linear",
+      <Stage>
+        <div className="absolute inset-0 flex items-center justify-center p-3 sm:p-6 lg:p-10">
+          <BrowserFrame url={current.url} className="h-full w-full max-w-[980px]">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={view}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-0 overflow-hidden"
+              >
+                {view === "search" && (
+                  <SearchView
+                    mode={mode}
+                    setMode={(m) => {
+                      setAuto(false);
+                      setMode(m);
+                    }}
+                    picked={picked}
+                    onPick={(id) => {
+                      setPicked(id);
+                      go("seat");
                     }}
                   />
                 )}
-              </span>
-              <span
-                className={`mt-2 block font-mono text-[10px] uppercase tracking-[0.14em] transition-colors sm:text-[11px] ${
-                  active ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
-                }`}
-              >
-                <span className="text-muted-foreground">0{i + 1}</span> {v.label}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+                {view === "seat" && (
+                  <SeatView
+                    train={train}
+                    seat={seat}
+                    onSeat={(s) => {
+                      setAuto(false);
+                      setSeat(s);
+                    }}
+                    onNext={() => go("ticket")}
+                  />
+                )}
+                {view === "ticket" && <TicketView train={train} seat={seat} />}
+                {view === "admin" && <AdminView />}
+              </motion.div>
+            </AnimatePresence>
+          </BrowserFrame>
+        </div>
+        {running && (
+          <motion.span
+            key={view}
+            aria-hidden
+            className="absolute bottom-0 left-0 h-[2px] bg-brand"
+            initial={{ width: "0%" }}
+            animate={{ width: "100%" }}
+            transition={{ duration: AUTO_MS / 1000, ease: "linear" }}
+          />
+        )}
+      </Stage>
+
+      <StageControls note="Live demo · sample data · click around">
+        {views.map((v, i) => (
+          <StageTab key={v.id} active={v.id === view} onClick={() => go(v.id)}>
+            0{i + 1} {v.label}
+          </StageTab>
+        ))}
+      </StageControls>
     </div>
   );
 }
@@ -238,9 +221,9 @@ function SearchView({
               key={s.id}
               type="button"
               onClick={() => onPick(s.id)}
-              className={`flex w-full cursor-pointer items-center justify-between rounded-xl border px-3 py-2.5 text-left transition-all hover:border-zinc-400 ${
-                picked === s.id ? "border-zinc-900 bg-zinc-50" : "border-zinc-200"
-              }`}
+              className={`w-full cursor-pointer items-center justify-between rounded-xl border px-3 py-2.5 text-left transition-all hover:border-zinc-400 ${
+                s.id === 3 ? "hidden sm:flex" : "flex"
+              } ${picked === s.id ? "border-zinc-900 bg-zinc-50" : "border-zinc-200"}`}
             >
               <div className="min-w-0">
                 <p className="truncate text-[12px] font-semibold">
@@ -489,7 +472,7 @@ function AdminView() {
               </span>
             </span>
           </div>
-          <svg viewBox="0 0 300 110" className="h-[120px] w-full sm:h-[150px]" preserveAspectRatio="none" aria-hidden>
+          <svg viewBox="0 0 300 110" className="h-[110px] w-full sm:h-[150px] lg:h-[200px]" preserveAspectRatio="none" aria-hidden>
             {[0, 1, 2, 3].map((i) => (
               <line key={i} x1="0" x2="300" y1={i * 36 + 2} y2={i * 36 + 2} stroke="#f0f0f2" strokeWidth="1" />
             ))}

@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans, Syne, JetBrains_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Instrument_Serif,
+  Inter,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -10,15 +15,18 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+// Display face: variable weight + width, so the hero name can morph.
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  axes: ["wdth", "opsz"],
+  variable: "--font-bricolage",
 });
 
-const syne = Syne({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-syne",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -123,7 +131,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`antialiased ${inter.variable} ${plusJakarta.variable} ${syne.variable} ${jetbrainsMono.variable}`}
+        className={`antialiased ${inter.variable} ${bricolage.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
       >
         <ThemeProvider
           attribute="class"

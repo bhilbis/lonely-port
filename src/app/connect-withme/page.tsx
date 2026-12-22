@@ -1,9 +1,5 @@
-import ConnectWithMe from "@/components/connect/main";
+import { LinksPage } from "@/components/connect/links-page";
 
-export default function Home() {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-neutral-900">
-      <ConnectWithMe />
-    </div>
-  );
+export default function ConnectPage() {
+  return <LinksPage />;
 }
