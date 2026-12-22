@@ -51,7 +51,7 @@ export default async function OpengraphImage() {
           }}
         >
           <div style={{ display: "flex" }}>Next.js · Laravel · Flutter</div>
-          <div style={{ display: "flex", color: "#3898ff" }}>aoixsy-portfolio.vercel.app</div>
+          <div style={{ display: "flex", color: "#3898ff" }}>aoixsy.tech</div>
         </div>
       </div>
     ),
