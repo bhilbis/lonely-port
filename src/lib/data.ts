@@ -32,21 +32,21 @@ export const allProjects: ProjectItem[] = [
   {
     id: "ticketing-app",
     title: "Ticketing App",
-    subtitle: "Web Dashboard",
+    subtitle: "Train & flight booking · Web",
     year: "2025",
-    hook: "Real-time support queue & analytics dashboard.",
+    hook: "Book a train or flight seat, get an e-ticket, run it all from an admin panel.",
     description:
-      "Full-stack ticketing system built with a Next.js frontend and Laravel REST API, backed by MySQL for tracking ticket status, priority, and resolution metrics.",
+      "TravelLink is a full-stack booking app: a Next.js frontend talking to a Laravel REST API with JWT auth. Passengers search routes, pick a seat on a live seat map and get an e-ticket with a barcode; staff manage routes, schedules, airlines and orders.",
     challenge:
-      "Unifying scattered support requests into a single interface where teams can triage tickets and monitor resolution progress clearly.",
+      "Making seat selection clear for two very different layouts, train carriages and aircraft cabins, while keeping bookings consistent on the backend.",
     architecture:
-      "Decoupled Next.js + TailwindCSS client communicating with Laravel API endpoints, relational MySQL storage, and Motion transitions.",
+      "Next.js 15 + TanStack Query client, Laravel 11 REST API with JWT auth, relational MySQL storage, Recharts for the admin dashboard.",
     highlights: [
-      "Dashboard charts for ticket volume and status breakdown",
-      "End-to-end ticket workflow from submission to close",
-      "Responsive layout across desktop and mobile viewports",
+      "Seat maps for train carriages and aircraft cabins, with taken seats blocked",
+      "Printable e-ticket with booking code and barcode",
+      "Admin dashboard for sales, routes, schedules, airlines and staff",
     ],
-    tech: ["Next.js", "Laravel", "TypeScript", "TailwindCSS", "Motion", "MySQL"],
+    tech: ["Next.js", "TypeScript", "TanStack Query", "Laravel", "MySQL", "Tailwind CSS"],
     category: "web",
     githubUrl: "https://github.com/bhilbis/ukk-ticketing-app",
     role: "Full-Stack Developer",
@@ -54,21 +54,21 @@ export const allProjects: ProjectItem[] = [
   {
     id: "peripheral",
     title: "Peripheral",
-    subtitle: "Mobile E-Commerce",
-    year: "2025",
-    hook: "Mobile storefront for PC hardware & accessories.",
+    subtitle: "Mobile e-commerce · Flutter",
+    year: "2024",
+    hook: "A storefront app for desks, keyboards, chairs and headsets.",
     description:
-      "Cross-platform Flutter e-commerce app backed by Firebase, built for browsing computer peripherals, filtering specs, and managing orders smoothly.",
+      "Cross-platform Flutter shop for office and gaming peripherals. Users sign in with Firebase Auth, browse popular products, open a product page, and keep a cart and favorites list.",
     challenge:
-      "Keeping hardware specs readable on small screens without slowing down browsing or checkout.",
+      "Keeping product details readable on small screens without slowing down browsing or checkout.",
     architecture:
-      "Flutter & Dart client with Firebase Authentication and real-time Cloud Firestore catalog synchronization.",
+      "Flutter & Dart client with GetX for state and routing, Firebase Authentication for accounts, and local product data.",
     highlights: [
-      "Real-time product catalog & cart sync via Firebase",
-      "Category filtering and clean product detail views",
-      "Smooth 60fps native-feeling page transitions",
+      "Email sign-up and login with Firebase Auth",
+      "Product list, ratings and a detail page with quantity picker",
+      "Cart with running total, plus a favorites list",
     ],
-    tech: ["Flutter", "Dart", "Firebase", "Cloud Firestore"],
+    tech: ["Flutter", "Dart", "GetX", "Firebase Auth"],
     category: "mobile",
     githubUrl: "https://github.com/bhilbis/flutter-peripheral",
     role: "Mobile Developer",
