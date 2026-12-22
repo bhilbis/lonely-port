@@ -34,7 +34,7 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
 });
 
-const siteUrl = "https://aoixsy-portfolio.vercel.app";
+const siteUrl = "https://www.aoixsy.tech";
 const siteTitle = "AoiXsy — Flexsy Bilbis | Full-Stack Software Developer";
 const siteDescription =
   "Hi, I'm Flexsy Bilbis Triwibowo (AoiXsy), a full-stack software developer from Indonesia crafting fast, kinetic web and mobile experiences with Next.js, Laravel, and Flutter.";

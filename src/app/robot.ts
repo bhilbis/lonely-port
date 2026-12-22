@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://aoixsy-portfolio.vercel.app/sitemap.xml",
+    sitemap: "https://www.aoixsy.tech/sitemap.xml",
   };
 }
