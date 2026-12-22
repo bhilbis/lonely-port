@@ -96,7 +96,7 @@ export function NavBar() {
       {/* Top Scroll Progress Hairline */}
       <motion.div
         style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400"
+        className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-brand"
       />
 
       <header className="fixed top-0 left-0 right-0 z-40 px-4 pt-4 sm:px-6">

@@ -130,7 +130,7 @@ export function Hero() {
             <span className="font-semibold text-foreground">
               Flexsy Bilbis
             </span>{" "}
-            (<span className="font-mono text-sky-400">AoiXsy</span>), a
+            (<span className="font-mono text-brand">AoiXsy</span>), a
             full-stack developer from Indonesia. I build web apps with{" "}
             <span className="text-foreground">Next.js</span> &amp;{" "}
             <span className="text-foreground">Laravel</span>, and mobile apps
@@ -164,7 +164,7 @@ export function Hero() {
             <button
               type="button"
               onClick={scrollToProjects}
-              className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background shadow-lg shadow-sky-500/10 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background shadow-lg shadow-brand/10 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>View Projects</span>
               <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -231,7 +231,7 @@ export function Hero() {
                 <span className="transition-colors hover:text-foreground">
                   {item}
                 </span>
-                <span className="h-1 w-1 rounded-full bg-sky-400/70" />
+                <span className="h-1 w-1 rounded-full bg-brand/70" />
               </div>
             ))}
           </div>

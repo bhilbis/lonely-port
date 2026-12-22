@@ -79,7 +79,7 @@ export function KineticText({ words, className = "" }: KineticTextProps) {
                   }}
                   className={`inline-block will-change-transform ${
                     word.highlight
-                      ? "bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent"
+                      ? "text-brand"
                       : ""
                   }`}
                 >

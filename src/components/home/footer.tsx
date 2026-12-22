@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { Magnetic } from "@/components/ui/magnetic";
 import { KineticText } from "@/components/ui/kinetic-text";
 import { socialLinks } from "@/lib/data";
+import { SectionIndex } from "@/components/ui/section-index";
 
 export function Footer() {
   const [copied, setCopied] = useState(false);
@@ -38,9 +39,7 @@ export function Footer() {
           className="mb-16 flex flex-col items-start justify-between gap-8 rounded-3xl border border-border/80 bg-background/60 p-8 backdrop-blur-xl sm:p-12 lg:flex-row lg:items-end"
         >
           <div className="max-w-xl">
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
-              Contact
-            </span>
+            <SectionIndex n="05" label="Contact" />
             <h2 className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl">
               <KineticText
                 words={[

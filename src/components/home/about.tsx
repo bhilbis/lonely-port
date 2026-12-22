@@ -6,6 +6,7 @@ import { Award, Briefcase, Clock, Globe2, Terminal } from "lucide-react";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { KineticText } from "@/components/ui/kinetic-text";
 import { achievements, experience, interests } from "@/lib/data";
+import { SectionIndex } from "@/components/ui/section-index";
 
 export function About() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -52,9 +53,7 @@ export function About() {
           className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
         >
           <div>
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
-              About
-            </span>
+            <SectionIndex n="01" label="About" />
             <h2 className="font-display mt-2 text-3xl font-bold tracking-tight sm:text-5xl">
               <KineticText
                 words={[
@@ -87,7 +86,7 @@ export function About() {
             <SpotlightCard className="h-full p-6 sm:p-8">
               <div className="flex h-full flex-col justify-between gap-6">
                 <div>
-                  <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-500/25 bg-sky-500/10 px-3 py-1 font-mono text-[11px] text-sky-400">
+                  <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand/10 px-3 py-1 font-mono text-[11px] text-brand">
                     <Terminal className="h-3.5 w-3.5" />
                     <span>AoiXsy</span>
                   </div>
@@ -110,7 +109,7 @@ export function About() {
                         key={item.title}
                         className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/60 px-3 py-1.5 text-xs font-medium text-foreground/85 transition-colors hover:border-sky-400/40"
                       >
-                        <Icon className="h-3.5 w-3.5 text-sky-400" />
+                        <Icon className="h-3.5 w-3.5 text-brand" />
                         <span>{item.title}</span>
                       </span>
                     );
@@ -187,7 +186,7 @@ export function About() {
 
                 <div className="space-y-3.5 text-xs">
                   <div>
-                    <p className="mb-1.5 font-mono text-[10px] uppercase tracking-widest text-sky-400">
+                    <p className="mb-1.5 font-mono text-[10px] uppercase tracking-widest text-brand">
                       Frontend &amp; Motion
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -291,14 +290,14 @@ export function About() {
                     {experience.map((exp, idx) => (
                       <div
                         key={idx}
-                        className="flex flex-col gap-1 rounded-xl border border-border/60 bg-background/40 p-4 transition-colors hover:border-sky-400/30 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
+                        className="flex flex-col gap-1 rounded-xl border border-border/60 bg-background/40 p-4 transition-colors hover:border-brand/30 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
                       >
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <h4 className="font-semibold text-foreground">
                               {exp.title}
                             </h4>
-                            <span className="text-xs text-sky-400">
+                            <span className="text-xs text-brand">
                               @ {exp.org}
                             </span>
                           </div>
@@ -324,7 +323,7 @@ export function About() {
                     {achievements.map((ach, idx) => (
                       <div
                         key={idx}
-                        className="flex flex-col justify-between rounded-xl border border-border/60 bg-background/40 p-4 transition-colors hover:border-emerald-400/30"
+                        className="flex flex-col justify-between rounded-xl border border-border/60 bg-background/40 p-4 transition-colors hover:border-brand/30"
                       >
                         <div>
                           <h4 className="text-sm font-semibold leading-snug text-foreground">

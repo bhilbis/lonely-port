@@ -11,6 +11,7 @@ import {
 import { KineticText } from "@/components/ui/kinetic-text";
 import { Minus, Plus } from "lucide-react";
 import { faqItems } from "@/lib/data";
+import { SectionIndex } from "@/components/ui/section-index";
 
 export function FAQ() {
   return (
@@ -24,9 +25,7 @@ export function FAQ() {
             transition={{ duration: 0.6 }}
             className="lg:sticky lg:top-28 lg:h-fit"
           >
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
-              FAQ
-            </span>
+            <SectionIndex n="04" label="FAQ" />
             <h2 className="font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
               <KineticText
                 words={[

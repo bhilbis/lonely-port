@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { KineticText } from "@/components/ui/kinetic-text";
 import { capabilities } from "@/lib/data";
+import { SectionIndex } from "@/components/ui/section-index";
 
 export function Capabilities() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -29,9 +30,7 @@ export function Capabilities() {
           transition={{ duration: 0.55 }}
           className="mb-10 max-w-2xl"
         >
-          <span className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
-            Capabilities
-          </span>
+          <SectionIndex n="02" label="Capabilities" />
           <h2 className="font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
             <KineticText
               words={[{ text: "What" }, { text: "I" }, { text: "do.", highlight: true }]}
@@ -51,7 +50,7 @@ export function Capabilities() {
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
               >
                 <SpotlightCard className="h-full p-6 sm:p-7">
-                  <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl border border-border/80 bg-background/70 text-sky-400">
+                  <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl border border-border/80 bg-background/70 text-brand">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-display text-xl font-bold">
