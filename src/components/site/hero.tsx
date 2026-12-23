@@ -136,12 +136,15 @@ export function Hero({ ready }: { ready: boolean }) {
       {/* name */}
       <motion.h1
         style={{ opacity: fade }}
-        aria-label="Flexsy Bilbis"
         className="mx-auto my-auto flex w-full max-w-[1600px] select-none flex-col py-10 font-display leading-[0.82] tracking-[-0.045em] text-[min(38vw,22svh)] sm:py-6 md:flex-row md:justify-between md:gap-[0.12em] md:text-[min(22vw,38svh,24rem)]"
       >
+        <span className="sr-only">
+          Flexsy Bilbis, full-stack software developer
+        </span>
         {lines.map((word, li) => (
+          <React.Fragment key={word}>
+          {li > 0 && " "}
           <motion.span
-            key={word}
             style={{ x: li === 0 ? line1X : line2X }}
             className={`flex ${li === 1 ? "justify-end" : ""} md:justify-start`}
             aria-hidden
@@ -171,6 +174,7 @@ export function Hero({ ready }: { ready: boolean }) {
               );
             })}
           </motion.span>
+          </React.Fragment>
         ))}
       </motion.h1>
 

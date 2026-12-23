@@ -63,9 +63,9 @@ function Block({
 }) {
   return (
     <div className="grid grid-cols-1 gap-6 border-t border-border py-10 md:grid-cols-[minmax(180px,0.3fr)_1fr] md:gap-10">
-      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+      <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
         {label}
-      </p>
+      </h3>
       <div className="min-w-0">{children}</div>
     </div>
   );
@@ -114,9 +114,9 @@ export function AboutSection() {
   return (
     <section id="about" className="relative px-5 pb-16 pt-28 sm:px-8 lg:px-10 lg:pt-40">
       <div className="grid gap-10 lg:grid-cols-[minmax(180px,0.3fr)_1fr] lg:gap-10">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+        <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
           (03) About
-        </p>
+        </h2>
         <RevealStatement />
       </div>
 

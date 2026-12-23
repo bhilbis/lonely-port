@@ -10,9 +10,9 @@ export function FaqSection() {
   return (
     <section className="relative px-5 py-16 sm:px-8 lg:px-10 lg:py-24">
       <div className="grid gap-6 border-t border-border pt-10 md:grid-cols-[minmax(180px,0.3fr)_1fr] md:gap-10">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+        <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
           (04) Questions
-        </p>
+        </h2>
         <ul>
           {faqItems.map((item, i) => {
             const isOpen = open === i;

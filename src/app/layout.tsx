@@ -6,7 +6,6 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import "./globals.css";
-import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "sonner";
 
@@ -93,6 +92,59 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Flexsy Bilbis Triwibowo",
+      alternateName: ["AoiXsy", "Flexsy Bilbis", "heyflexsy"],
+      url: siteUrl,
+      image: `${siteUrl}/icon-512.png`,
+      jobTitle: "Full-Stack Software Developer",
+      description: siteDescription,
+      nationality: { "@type": "Country", name: "Indonesia" },
+      address: { "@type": "PostalAddress", addressCountry: "ID" },
+      knowsAbout: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Laravel",
+        "Flutter",
+        "MySQL",
+        "Firebase",
+        "Web development",
+        "Mobile app development",
+      ],
+      sameAs: [
+        "https://github.com/bhilbis",
+        "https://www.linkedin.com/in/flexsy-bilbis-triwibowo/",
+        "https://www.instagram.com/heyflexsy/",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "AoiXsy",
+      alternateName: ["AoiXsy Portfolio", "Flexsy Bilbis Portfolio"],
+      description: siteDescription,
+      inLanguage: "en",
+      publisher: { "@id": `${siteUrl}/#person` },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${siteUrl}/#profilepage`,
+      url: siteUrl,
+      name: siteTitle,
+      inLanguage: "en",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      mainEntity: { "@id": `${siteUrl}/#person` },
+    },
+  ],
+};
+
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#0a0c12" },
@@ -108,31 +160,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <Script
-          id="ld-json"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Flexsy Bilbis Triwibowo",
-              alternateName: "AoiXsy",
-              url: siteUrl,
-              jobTitle: "Full-Stack Software Developer",
-              image: `${siteUrl}/logo-mark.png`,
-              sameAs: [
-                "https://github.com/bhilbis",
-                "https://www.linkedin.com/in/flexsy-bilbis-triwibowo/",
-                "https://www.instagram.com/heyflexsy/",
-              ],
-            }),
-          }}
-        />
-      </head>
       <body
         className={`antialiased ${inter.variable} ${bricolage.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
       >
+        <script
+          type="application/ld+json"
+          // Plain script tag so the JSON-LD is in the server HTML that
+          // search engines read, not injected later by JavaScript.
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
