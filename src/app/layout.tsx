@@ -90,6 +90,9 @@ export const metadata: Metadata = {
   formatDetection: {
     telephone: false,
   },
+  verification: {
+    google: "nPVJ9gBLSMo0HPZQzk4P2isu6r7GxXemslbBqvfy3EM",
+  },
 };
 
 const jsonLd = {
