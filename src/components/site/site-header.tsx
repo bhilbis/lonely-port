@@ -43,6 +43,11 @@ export function SiteHeader() {
 
   return (
     <>
+      {/* Below lg the page scrolls straight under the header, so blur what passes behind it. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-40 h-20 bg-background/85 backdrop-blur-xl [mask-image:linear-gradient(to_bottom,black_70%,transparent)] lg:hidden"
+      />
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 text-white mix-blend-difference">
         <div className="mx-auto grid h-16 max-w-[1600px] grid-cols-[auto_1fr] items-center px-5 sm:px-8 xl:grid-cols-[1fr_auto_1fr]">
           <a
