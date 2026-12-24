@@ -2,22 +2,22 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { faqItems } from "@/lib/data";
+import type { HomeCopy } from "@/lib/home";
 
-export function FaqSection() {
+export function FaqSection({ c }: { c: HomeCopy["faq"] }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
     <section className="relative px-5 py-16 sm:px-8 lg:px-10 lg:py-24">
       <div className="grid gap-6 border-t border-border pt-10 md:grid-cols-[minmax(180px,0.3fr)_1fr] md:gap-10">
         <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-          (04) Questions
+          (04) {c.kicker}
         </h2>
         <ul>
-          {faqItems.map((item, i) => {
+          {c.items.map((item, i) => {
             const isOpen = open === i;
             return (
-              <li key={item.question} className="border-b border-border first:-mt-5">
+              <li key={i} className="border-b border-border first:-mt-5">
                 <button
                   type="button"
                   aria-expanded={isOpen}

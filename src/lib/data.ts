@@ -201,29 +201,6 @@ export const achievements = [
   },
 ];
 
-export const faqItems = [
-  {
-    question: "What kind of work do you take on?",
-    answer:
-      "Web apps, interactive company/portfolio sites, dashboards, and Flutter mobile apps. I handle both frontend UI/motion and backend integration.",
-  },
-  {
-    question: "Are you available for freelance or full-time roles?",
-    answer:
-      "Yes—open to freelance projects as well as full-time or remote software developer positions.",
-  },
-  {
-    question: "What is your main tech stack?",
-    answer:
-      "Next.js, React, TypeScript, Tailwind CSS, Motion/GSAP on the frontend; Laravel, Node.js, MySQL, and Firebase on the backend; Flutter for mobile.",
-  },
-  {
-    question: "How long does a typical project take?",
-    answer:
-      "A one-page site takes 3–5 working days, and a site of up to five pages takes 5–10. The first version of a web app usually takes 2–4 weeks, and a mobile app 3–5 weeks, depending on scope.",
-  },
-];
-
 /** International format without "+", the way wa.me expects it. */
 const whatsappNumber = "62859183953992";
 
@@ -232,9 +209,6 @@ export const whatsapp = {
   /** Opens a chat with the message already typed; the visitor still sends it. */
   link: (message: string) =>
     `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
-  messages: {
-    en: "Hi Flexsy, I saw your portfolio at aoixsy.tech and would like to talk about a project.",
-  },
 };
 
 export const socialLinks = {

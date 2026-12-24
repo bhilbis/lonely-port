@@ -11,6 +11,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
+import type { Lang } from "@/lib/paths";
 import { PhoneFrame, Stage, StageControls, StageTab } from "./frames";
 
 /**
@@ -26,13 +27,26 @@ import { PhoneFrame, Stage, StageControls, StageTab } from "./frames";
  */
 
 const screens = [
-  { id: "welcome", label: "Welcome" },
-  { id: "home", label: "Home" },
-  { id: "detail", label: "Product" },
-  { id: "cart", label: "Cart" },
-  { id: "favorites", label: "Favorites" },
-  { id: "login", label: "Login" },
+  { id: "welcome", label: { en: "Welcome", id: "Pembuka" } },
+  { id: "home", label: { en: "Home", id: "Beranda" } },
+  { id: "detail", label: { en: "Product", id: "Produk" } },
+  { id: "cart", label: { en: "Cart", id: "Keranjang" } },
+  { id: "favorites", label: { en: "Favorites", id: "Favorit" } },
+  { id: "login", label: { en: "Login", id: "Masuk" } },
 ] as const;
+
+const copy = {
+  en: {
+    note: "Real screens · Flutter build",
+    show: (name: string) => `Show ${name} screen`,
+    alt: (name: string) => `Peripheral app, ${name} screen`,
+  },
+  id: {
+    note: "Layar asli · Aplikasi Flutter",
+    show: (name: string) => `Tampilkan layar ${name}`,
+    alt: (name: string) => `Aplikasi Peripheral, layar ${name}`,
+  },
+};
 
 const COUNT = screens.length;
 const HALF = COUNT / 2;
@@ -45,6 +59,7 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
 function TrackPhone({
   screen,
+  lang,
   i,
   position,
   offset,
@@ -52,6 +67,7 @@ function TrackPhone({
   onPick,
 }: {
   screen: (typeof screens)[number];
+  lang: Lang;
   i: number;
   position: MotionValue<number>;
   offset: number;
@@ -81,7 +97,7 @@ function TrackPhone({
     <motion.button
       type="button"
       onClick={onPick}
-      aria-label={`Show ${screen.label} screen`}
+      aria-label={copy[lang].show(screen.label[lang])}
       aria-hidden={!reachable}
       tabIndex={reachable ? undefined : -1}
       style={{ transform, opacity }}
@@ -89,7 +105,7 @@ function TrackPhone({
     >
       <PhoneFrame
         src={`/projects/peripheral/${screen.id}.webp`}
-        alt={`Peripheral app, ${screen.label} screen`}
+        alt={copy[lang].alt(screen.label[lang])}
         className="h-full"
         sizes="(max-width: 640px) 60vw, (max-width: 1024px) 26vw, 300px"
         loading={eager ? "eager" : "lazy"}
@@ -98,7 +114,7 @@ function TrackPhone({
   );
 }
 
-export function PeripheralShowcase() {
+export function PeripheralShowcase({ lang = "en" }: { lang?: Lang }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const inView = useInView(rootRef, { amount: 0.4 });
   // Fetch every screen shortly before the section arrives.
@@ -151,7 +167,7 @@ export function PeripheralShowcase() {
               className="font-display text-[15vw] font-semibold leading-[0.85] tracking-[-0.04em] text-foreground/[0.07] sm:text-[11vw] lg:text-[7.5vw]"
               aria-hidden
             >
-              {current.label}
+              {current.label[lang]}
             </motion.p>
           </AnimatePresence>
         </div>
@@ -162,6 +178,7 @@ export function PeripheralShowcase() {
             <TrackPhone
               key={s.id}
               screen={s}
+              lang={lang}
               i={i}
               position={position}
               offset={wrap(i - index)}
@@ -183,10 +200,10 @@ export function PeripheralShowcase() {
         )}
       </Stage>
 
-      <StageControls note="Real screens · Flutter build">
+      <StageControls note={copy[lang].note}>
         {screens.map((s, i) => (
           <StageTab key={s.id} active={i === index} onClick={() => pick(i)}>
-            {s.label}
+            {s.label[lang]}
           </StageTab>
         ))}
       </StageControls>

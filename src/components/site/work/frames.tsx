@@ -32,16 +32,24 @@ export function Stage({
 /** Same-height row under every Stage: a note on the left, controls on the right. */
 export function StageControls({
   note,
+  caption,
   children,
 }: {
   note: string;
+  /** A line that follows the video; its height is kept, so nothing jumps. */
+  caption?: string;
   children: React.ReactNode;
 }) {
   return (
     <div className="mt-3 flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-2">
-      <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">
-        {note}
-      </p>
+      <div className="min-w-0 flex-1 basis-40">
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">
+          {note}
+        </p>
+        {caption && (
+          <p className="mt-1 min-h-[2lh] text-[13px] leading-snug sm:min-h-[1lh]">{caption}</p>
+        )}
+      </div>
       <div className="flex flex-wrap items-center gap-1.5" role="tablist">
         {children}
       </div>

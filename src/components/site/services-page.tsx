@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import type { Lang } from "@/lib/case-study";
+import { pageMetadata, paths, workHref, type Lang } from "@/lib/paths";
 import { servicesCopy, type ServiceId } from "@/lib/services";
 import { whatsapp } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -15,25 +15,12 @@ import { TicketingDemo } from "./work/ticketing-demo";
 
 export function servicesMetadata(lang: Lang): Metadata {
   const c = servicesCopy[lang];
-  return {
+  return pageMetadata({
+    lang,
+    page: paths.services,
     title: c.metaTitle,
     description: c.metaDescription,
-    alternates: {
-      canonical: c.path,
-      languages: {
-        id: servicesCopy.id.path,
-        en: servicesCopy.en.path,
-      },
-    },
-    openGraph: {
-      title: `${c.metaTitle} — AoiXsy`,
-      description: c.metaDescription,
-      url: c.path,
-      siteName: "AoiXsy Portfolio",
-      locale: lang === "id" ? "id_ID" : "en_US",
-      type: "website",
-    },
-  };
+  });
 }
 
 const mono = "font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground";
@@ -46,13 +33,10 @@ export function ServicesPage({ lang }: { lang: Lang }) {
       lang={lang}
       cta={c.cta}
       nav={[
-        { label: c.nav.work, href: "/#work", className: "hidden min-[440px]:block" },
+        { label: c.nav.work, href: workHref(lang), className: "hidden min-[440px]:block" },
         { label: c.nav.caseStudy, href: c.nav.caseStudyHref },
       ]}
-      languages={{
-        label: c.languageLabel,
-        paths: { id: servicesCopy.id.path, en: servicesCopy.en.path },
-      }}
+      languages={paths.services}
     >
       <ScrollThread>
         <div className="px-5 pb-16 pt-10 sm:px-8 lg:px-10 lg:pb-24 lg:pt-16">

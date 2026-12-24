@@ -3,7 +3,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { socialLinks, whatsapp } from "@/lib/data";
 import { isTodo, showDrafts, type Todo } from "@/lib/draft";
+import { paths, type Lang, type LangPaths } from "@/lib/paths";
 import { cn } from "@/lib/utils";
+import { LanguageSwitch } from "./language-switch";
 import { WhatsAppButton } from "./whatsapp-button";
 
 /** Frame for the text pages: small header, content, blue contact footer. */
@@ -14,10 +16,10 @@ export function PageShell({
   cta,
   children,
 }: {
-  lang: "id" | "en";
-  nav: { label: string; href: string; lang?: string; className?: string }[];
-  /** Shows an ID / EN switch between the two versions of the page. */
-  languages?: { label: string; paths: Record<"id" | "en", string> };
+  lang: Lang;
+  nav: { label: string; href: string; className?: string }[];
+  /** Address of this page in both languages, for the ID / EN switch. */
+  languages: LangPaths;
   cta: { title: string; button: string; message: string };
   children: React.ReactNode;
 }) {
@@ -26,7 +28,7 @@ export function PageShell({
       <div aria-hidden className="bg-noise pointer-events-none fixed inset-0 z-30 opacity-40" />
 
       <header className="flex h-16 items-center justify-between gap-4 px-5 font-mono text-[11px] uppercase tracking-[0.16em] sm:px-8 lg:px-10">
-        <Link href="/" className="font-display text-[15px] font-semibold normal-case tracking-tight">
+        <Link href={paths.home[lang]} className="font-display text-[15px] font-semibold normal-case tracking-tight">
           AoiXsy<span className="align-super text-[9px]">®</span>
         </Link>
         <nav className="flex items-center gap-4 text-muted-foreground sm:gap-7">
@@ -34,36 +36,12 @@ export function PageShell({
             <Link
               key={l.href}
               href={l.href}
-              hrefLang={l.lang}
               className={cn("py-3 transition-colors hover:text-foreground", l.className)}
             >
               {l.label}
             </Link>
           ))}
-          {languages && (
-            <div
-              role="group"
-              aria-label={languages.label}
-              className="flex items-center rounded-full border border-border p-0.5"
-            >
-              {(["id", "en"] as const).map((l) => (
-                <Link
-                  key={l}
-                  href={languages.paths[l]}
-                  hrefLang={l}
-                  lang={l}
-                  aria-label={l === "id" ? "Bahasa Indonesia" : "English"}
-                  aria-current={l === lang ? "page" : undefined}
-                  className={cn(
-                    "flex h-9 min-w-10 items-center justify-center rounded-full px-2.5 transition-colors",
-                    l === lang ? "bg-foreground text-background" : "hover:text-foreground"
-                  )}
-                >
-                  {l}
-                </Link>
-              ))}
-            </div>
-          )}
+          <LanguageSwitch lang={lang} to={languages} />
         </nav>
       </header>
 

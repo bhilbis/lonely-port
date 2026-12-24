@@ -6,31 +6,39 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { socialLinks, whatsapp } from "@/lib/data";
+import { homeCopy } from "@/lib/home";
+import { linksCopy } from "@/lib/links";
+import { paths, type Lang } from "@/lib/paths";
+import { LanguageSwitch } from "@/components/site/language-switch";
 import { useWibClock } from "@/components/site/use-wib-clock";
 
-const links = [
-  { label: "WhatsApp", handle: whatsapp.display, href: whatsapp.link(whatsapp.messages.en), external: true },
-  { label: "Instagram", handle: "@heyflexsy", href: socialLinks.instagram, external: true },
-  { label: "LinkedIn", handle: "Flexsy Bilbis Triwibowo", href: socialLinks.linkedin, external: true },
-  { label: "GitHub", handle: "@bhilbis", href: socialLinks.github, external: true },
-  { label: "Email", handle: socialLinks.email, href: `mailto:${socialLinks.email}`, external: true },
-  { label: "Services", handle: "Jasa pembuatan website & aplikasi", href: "/jasa", external: false },
-  { label: "Portfolio", handle: "Selected work", href: "/", external: false },
-  { label: "Older site", handle: "flexsybilbis.vercel.app", href: "https://flexsybilbis.vercel.app/", external: true },
-];
-
-export function LinksPage() {
+export function LinksPage({ lang }: { lang: Lang }) {
+  const t = linksCopy[lang];
+  const home = homeCopy[lang];
+  const links = [
+    { label: "WhatsApp", handle: whatsapp.display, href: whatsapp.link(home.whatsapp.message), external: true },
+    { label: "Instagram", handle: "@heyflexsy", href: socialLinks.instagram, external: true },
+    { label: "LinkedIn", handle: "Flexsy Bilbis Triwibowo", href: socialLinks.linkedin, external: true },
+    { label: "GitHub", handle: "@bhilbis", href: socialLinks.github, external: true },
+    { label: "Email", handle: socialLinks.email, href: `mailto:${socialLinks.email}`, external: true },
+    { label: t.services[0], handle: t.services[1], href: paths.services[lang], external: false },
+    { label: t.portfolio[0], handle: t.portfolio[1], href: paths.home[lang], external: false },
+    { label: t.older, handle: "flexsybilbis.vercel.app", href: "https://flexsybilbis.vercel.app/", external: true },
+  ];
   const time = useWibClock();
 
   return (
-    <div className="relative flex min-h-[100svh] flex-col bg-background px-5 pb-6 pt-6 text-foreground sm:px-8">
+    <div lang={lang} className="relative flex min-h-[100svh] flex-col bg-background px-5 pb-6 pt-6 text-foreground sm:px-8">
       <div aria-hidden className="bg-noise pointer-events-none fixed inset-0 z-30 opacity-40" />
 
       <header className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-        <Link href="/" className="text-foreground">
+        <Link href={paths.home[lang]} className="text-foreground">
           AoiXsy®
         </Link>
-        <span>{time} WIB</span>
+        <div className="flex items-center gap-4">
+          <span>{time} WIB</span>
+          <LanguageSwitch lang={lang} to={paths.links} />
+        </div>
       </header>
 
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center py-12">
@@ -42,7 +50,7 @@ export function LinksPage() {
         >
           <Image
             src="/31.webp"
-            alt="AoiXsy avatar"
+            alt={t.photo}
             width={88}
             height={88}
             priority
@@ -50,7 +58,7 @@ export function LinksPage() {
           />
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-              Full-stack developer · East Java
+              {t.role}
             </p>
             <h1 className="font-display mt-1 text-[clamp(2.4rem,9vw,4.2rem)] font-semibold leading-[0.9] tracking-[-0.045em]">
               Flexsy <span className="font-serif font-normal italic tracking-[-0.02em]">Bilbis</span>
@@ -88,7 +96,7 @@ export function LinksPage() {
 
       <footer className="flex justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
         <span>© {new Date().getFullYear()}</span>
-        <span>Open to work</span>
+        <span>{home.hero.open}</span>
       </footer>
     </div>
   );

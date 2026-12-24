@@ -20,7 +20,8 @@ import { BrowserFrame, Stage, StageControls, StageTab } from "./frames";
 /**
  * A small, clickable recreation of TravelLink (the UKK ticketing app):
  * search a route, pick a seat, get the e-ticket, then the admin view.
- * Layout and labels follow the real repo; the data is sample data.
+ * Layout follows the real repo; the labels come in both languages and the
+ * data is sample data.
  */
 
 type View = "search" | "seat" | "ticket" | "admin";
@@ -36,18 +37,100 @@ const copy = {
   en: {
     note: "Live demo · sample data · click around",
     views: { search: "Search", seat: "Seat map", ticket: "E-ticket", admin: "Admin" },
+    signIn: "Sign in",
+    signUp: "Sign up",
+    train: "Train",
+    plane: "Flight",
+    from: "From",
+    to: "To",
+    date: "Date",
+    day: "Sat, 10 Jan",
+    passengers: "Passengers",
+    onePassenger: "1 adult",
+    trainsFound: "3 trains available",
+    flightsFound: "3 flights available",
+    economy: "Economy",
+    executive: "Executive",
+    pickSeat: "Pick a seat",
+    chooseSeat: "Choose a seat",
+    seatLabel: (code: string, taken: boolean) => `Seat ${code}${taken ? " (taken)" : ""}`,
+    free: "Available",
+    chosen: "Selected",
+    taken: "Taken",
+    summary: "Summary",
+    seat: "Seat",
+    pay: "Continue to payment",
+    myBookings: "My bookings",
+    trainTicket: "Train e-ticket",
+    confirmed: "Confirmed",
+    seatNumber: "Seat number",
+    departure: "Departure",
+    destination: "Destination",
+    checkIn: "Check in 30 minutes before departure",
+    menu: ["Dashboard", "Order list", "Order history", "Routes", "Schedules", "Airlines", "Staff"],
+    totalSold: "Total tickets sold",
+    revenue: "Revenue",
+    revenueValue: "Rp 48.6M",
+    totalBooked: "Total booked",
+    sales: "Ticket sales",
+    sold: "Sold",
+    booked: "Booked",
+    sample: "Sample data",
+    number: (n: number) => n.toLocaleString("en-US"),
   },
   id: {
     note: "Demo langsung · data contoh · silakan klik",
     views: { search: "Cari", seat: "Kursi", ticket: "E-tiket", admin: "Admin" },
+    signIn: "Masuk",
+    signUp: "Daftar",
+    train: "Kereta Api",
+    plane: "Pesawat",
+    from: "Dari",
+    to: "Ke",
+    date: "Tanggal",
+    day: "Sab, 10 Jan",
+    passengers: "Penumpang",
+    onePassenger: "1 Dewasa",
+    trainsFound: "3 jadwal kereta tersedia",
+    flightsFound: "3 penerbangan tersedia",
+    economy: "Ekonomi",
+    executive: "Eksekutif",
+    pickSeat: "Pilih kursi",
+    chooseSeat: "Pilih Kursi",
+    seatLabel: (code: string, taken: boolean) => `Kursi ${code}${taken ? " (terisi)" : ""}`,
+    free: "Tersedia",
+    chosen: "Dipilih",
+    taken: "Terisi",
+    summary: "Ringkasan",
+    seat: "Kursi",
+    pay: "Lanjut bayar",
+    myBookings: "Pesanan saya",
+    trainTicket: "E-Tiket Kereta",
+    confirmed: "Terkonfirmasi",
+    seatNumber: "Nomor Kursi",
+    departure: "Keberangkatan",
+    destination: "Tujuan",
+    checkIn: "Check-in 30 menit sebelum keberangkatan",
+    menu: ["Dashboard", "Daftar pesanan", "Riwayat pesanan", "Rute", "Jadwal", "Maskapai", "Petugas"],
+    totalSold: "Tiket terjual",
+    revenue: "Pendapatan",
+    revenueValue: "Rp 48,6 jt",
+    totalBooked: "Tiket dipesan",
+    sales: "Penjualan tiket",
+    sold: "Terjual",
+    booked: "Dipesan",
+    sample: "Data contoh",
+    number: (n: number) => n.toLocaleString("id-ID"),
   },
 };
 
+type DemoCopy = (typeof copy)[keyof typeof copy];
+
 const schedules = [
-  { id: 1, name: "Penataran", cls: "Ekonomi", dep: "06:15", arr: "08:20", price: "Rp 12.000" },
-  { id: 2, name: "Jayakarta", cls: "Eksekutif", dep: "09:40", arr: "11:35", price: "Rp 85.000" },
-  { id: 3, name: "Tumapel", cls: "Ekonomi", dep: "13:05", arr: "15:12", price: "Rp 15.000" },
-];
+  { id: 1, name: "Penataran", cls: "economy", dep: "06:15", arr: "08:20", price: 12000 },
+  { id: 2, name: "Jayakarta", cls: "executive", dep: "09:40", arr: "11:35", price: 85000 },
+  { id: 3, name: "Tumapel", cls: "economy", dep: "13:05", arr: "15:12", price: 15000 },
+] as const;
 
 const occupied = new Set(["EKS-1B", "EKS-1F", "EKS-2A", "EKS-2D", "EKS-3C", "EKS-3E", "EKS-4B"]);
 const seatLetters = ["A", "B", "C", "D", "E", "F"];
@@ -108,6 +191,7 @@ export function TicketingDemo({
               >
                 {view === "search" && (
                   <SearchView
+                    t={t}
                     mode={mode}
                     setMode={(m) => {
                       setAuto(false);
@@ -122,6 +206,7 @@ export function TicketingDemo({
                 )}
                 {view === "seat" && (
                   <SeatView
+                    t={t}
                     train={train}
                     seat={seat}
                     onSeat={(s) => {
@@ -131,8 +216,8 @@ export function TicketingDemo({
                     onNext={() => go("ticket")}
                   />
                 )}
-                {view === "ticket" && <TicketView train={train} seat={seat} />}
-                {view === "admin" && <AdminView />}
+                {view === "ticket" && <TicketView t={t} train={train} seat={seat} />}
+                {view === "admin" && <AdminView t={t} />}
               </motion.div>
             </AnimatePresence>
           </BrowserFrame>
@@ -174,11 +259,13 @@ function AppBar({ right }: { right?: React.ReactNode }) {
 /* ---------- 01 Search ---------- */
 
 function SearchView({
+  t,
   mode,
   setMode,
   picked,
   onPick,
 }: {
+  t: DemoCopy;
   mode: "train" | "plane";
   setMode: (m: "train" | "plane") => void;
   picked: number;
@@ -190,8 +277,8 @@ function SearchView({
       <AppBar
         right={
           <>
-            <span>Masuk</span>
-            <span className="rounded-md bg-zinc-900 px-2.5 py-1 text-white">Daftar</span>
+            <span>{t.signIn}</span>
+            <span className="rounded-md bg-zinc-900 px-2.5 py-1 text-white">{t.signUp}</span>
           </>
         }
       />
@@ -199,8 +286,8 @@ function SearchView({
         <div className="inline-flex rounded-lg bg-zinc-100 p-1 text-[11px] font-medium">
           {(
             [
-              ["train", "Kereta Api", Train],
-              ["plane", "Pesawat", Plane],
+              ["train", t.train, Train],
+              ["plane", t.plane, Plane],
             ] as const
           ).map(([id, label, Icon]) => (
             <button
@@ -219,10 +306,10 @@ function SearchView({
 
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {[
-            ["Dari", isTrain ? "Surabaya Gubeng" : "Surabaya (SUB)"],
-            ["Ke", isTrain ? "Malang" : "Jakarta (CGK)"],
-            ["Tanggal", "Sab, 10 Jan"],
-            ["Penumpang", "1 Dewasa"],
+            [t.from, isTrain ? "Surabaya Gubeng" : "Surabaya (SUB)"],
+            [t.to, isTrain ? "Malang" : "Jakarta (CGK)"],
+            [t.date, t.day],
+            [t.passengers, t.onePassenger],
           ].map(([k, v]) => (
             <div key={k} className="rounded-lg border border-zinc-200 px-2.5 py-1.5">
               <p className="text-[9.5px] uppercase tracking-wide text-zinc-400">{k}</p>
@@ -232,7 +319,7 @@ function SearchView({
         </div>
 
         <p className="mt-4 mb-2 flex items-center gap-1.5 text-[11px] text-zinc-500">
-          <CalendarDays className="h-3.5 w-3.5" /> {isTrain ? "3 jadwal kereta tersedia" : "3 penerbangan tersedia"}
+          <CalendarDays className="h-3.5 w-3.5" /> {isTrain ? t.trainsFound : t.flightsFound}
         </p>
         <div className="space-y-2">
           {schedules.map((s) => (
@@ -247,15 +334,15 @@ function SearchView({
               <div className="min-w-0">
                 <p className="truncate text-[12px] font-semibold">
                   {isTrain ? s.name : ["Garuda GA-311", "Citilink QG-711", "Lion JT-693"][s.id - 1]}
-                  <span className="ml-1.5 font-normal text-zinc-500">· {isTrain ? s.cls : "Economy"}</span>
+                  <span className="ml-1.5 font-normal text-zinc-500">· {isTrain ? t[s.cls] : t.economy}</span>
                 </p>
                 <p className="mt-0.5 flex items-center gap-1.5 font-mono text-[11px] text-zinc-600">
                   {s.dep} <ArrowRight className="h-3 w-3" /> {s.arr}
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-[12px] font-semibold">{isTrain ? s.price : ["Rp 1.240.000", "Rp 890.000", "Rp 765.000"][s.id - 1]}</p>
-                <p className="text-[10px] text-emerald-600">Pilih kursi</p>
+                <p className="text-[12px] font-semibold">Rp {t.number(isTrain ? s.price : [1240000, 890000, 765000][s.id - 1])}</p>
+                <p className="text-[10px] text-emerald-600">{t.pickSeat}</p>
               </div>
             </button>
           ))}
@@ -268,11 +355,13 @@ function SearchView({
 /* ---------- 02 Seat map ---------- */
 
 function SeatView({
+  t,
   train,
   seat,
   onSeat,
   onNext,
 }: {
+  t: DemoCopy;
   train: (typeof schedules)[number];
   seat: string;
   onSeat: (s: string) => void;
@@ -281,7 +370,7 @@ function SeatView({
   const rows = [1, 2, 3, 4];
   return (
     <div className="flex h-full flex-col">
-      <AppBar right={<span>Pilih Kursi</span>} />
+      <AppBar right={<span>{t.chooseSeat}</span>} />
       <div className="grid flex-1 grid-cols-1 gap-4 overflow-hidden px-4 py-3 sm:grid-cols-[1.25fr_1fr] sm:px-5">
         <div className="rounded-xl bg-zinc-50 p-3">
           <div className="mb-3 flex h-8 items-center justify-center rounded-md bg-zinc-200/80 text-zinc-400">
@@ -301,7 +390,7 @@ function SeatView({
                         type="button"
                         disabled={taken}
                         onClick={() => onSeat(code)}
-                        aria-label={`Seat ${code}${taken ? " (taken)" : ""}`}
+                        aria-label={t.seatLabel(code, taken)}
                         className={`flex h-7 w-7 items-center justify-center rounded-[5px] font-mono text-[9px] transition-all sm:h-8 sm:w-8 ${
                           taken
                             ? "cursor-not-allowed bg-zinc-300 text-zinc-500"
@@ -320,24 +409,24 @@ function SeatView({
             ))}
           </div>
           <div className="mt-3 flex justify-center gap-3 text-[10px] text-zinc-500">
-            <Legend className="border-2 border-zinc-300 bg-white" label="Tersedia" />
-            <Legend className="bg-emerald-500" label="Dipilih" />
-            <Legend className="bg-zinc-300" label="Terisi" />
+            <Legend className="border-2 border-zinc-300 bg-white" label={t.free} />
+            <Legend className="bg-emerald-500" label={t.chosen} />
+            <Legend className="bg-zinc-300" label={t.taken} />
           </div>
         </div>
 
         <div className="hidden flex-col justify-between rounded-xl border border-zinc-200 p-3.5 sm:flex">
           <div>
-            <p className="text-[10px] uppercase tracking-wide text-zinc-400">Ringkasan</p>
+            <p className="text-[10px] uppercase tracking-wide text-zinc-400">{t.summary}</p>
             <p className="mt-1 text-[13px] font-semibold">{train.name}</p>
-            <p className="text-[11px] text-zinc-500">{train.cls} · Sab, 10 Jan</p>
+            <p className="text-[11px] text-zinc-500">{t[train.cls]} · {t.day}</p>
             <div className="mt-3 flex items-center justify-between font-mono text-[11px]">
               <span>{train.dep} SGU</span>
               <span className="h-px flex-1 mx-2 bg-zinc-200" />
               <span>{train.arr} ML</span>
             </div>
             <div className="mt-4 flex items-center justify-between rounded-lg bg-zinc-50 px-2.5 py-2 text-[11px]">
-              <span className="text-zinc-500">Kursi</span>
+              <span className="text-zinc-500">{t.seat}</span>
               <motion.span key={seat} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="font-mono font-semibold">
                 {seat}
               </motion.span>
@@ -348,7 +437,7 @@ function SeatView({
             onClick={onNext}
             className="mt-3 flex cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-zinc-900 py-2 text-[11.5px] font-medium text-white transition-opacity hover:opacity-90"
           >
-            Lanjut bayar <ArrowRight className="h-3.5 w-3.5" />
+            {t.pay} <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>
@@ -367,7 +456,15 @@ function Legend({ className, label }: { className: string; label: string }) {
 
 /* ---------- 03 E-ticket ---------- */
 
-function TicketView({ train, seat }: { train: (typeof schedules)[number]; seat: string }) {
+function TicketView({
+  t,
+  train,
+  seat,
+}: {
+  t: DemoCopy;
+  train: (typeof schedules)[number];
+  seat: string;
+}) {
   // Deterministic barcode bars (no Math.random, so server and client match)
   const bars = useMemo(
     () => Array.from({ length: 54 }, (_, i) => ((i * 7 + 3) % 5) + 1),
@@ -375,16 +472,16 @@ function TicketView({ train, seat }: { train: (typeof schedules)[number]; seat: 
   );
   return (
     <div className="flex h-full flex-col">
-      <AppBar right={<span>Pesanan saya</span>} />
+      <AppBar right={<span>{t.myBookings}</span>} />
       <div className="flex flex-1 items-start justify-center overflow-hidden px-4 py-3 sm:py-4">
         <div className="w-full max-w-[420px] overflow-hidden rounded-xl border border-zinc-200 shadow-sm">
           <div className="flex items-center justify-between bg-zinc-50 px-4 py-2.5">
             <div>
-              <p className="text-[13px] font-semibold">E-Tiket Kereta</p>
+              <p className="text-[13px] font-semibold">{t.trainTicket}</p>
               <p className="font-mono text-[10px] text-zinc-500">Ref: TL-8F2KQ7</p>
             </div>
             <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-700">
-              Confirmed
+              {t.confirmed}
             </span>
           </div>
           <div className="px-4 py-3">
@@ -395,22 +492,22 @@ function TicketView({ train, seat }: { train: (typeof schedules)[number]; seat: 
                 </span>
                 <div>
                   <p className="text-[12.5px] font-semibold">{train.name}</p>
-                  <p className="text-[10.5px] text-zinc-500">{train.cls}</p>
+                  <p className="text-[10.5px] text-zinc-500">{t[train.cls]}</p>
                 </div>
               </div>
               <div className="text-right">
                 <p className="font-mono text-[18px] font-bold leading-none">{seat}</p>
-                <p className="mt-1 text-[10px] text-zinc-500">Nomor Kursi</p>
+                <p className="mt-1 text-[10px] text-zinc-500">{t.seatNumber}</p>
               </div>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-3 rounded-lg border border-dashed border-zinc-300 p-3">
               <div>
-                <p className="text-[10px] text-zinc-500">Keberangkatan</p>
+                <p className="text-[10px] text-zinc-500">{t.departure}</p>
                 <p className="text-[12.5px] font-bold">Surabaya Gubeng</p>
                 <p className="font-mono text-[10.5px] text-zinc-600">{train.dep} WIB</p>
               </div>
               <div className="text-right">
-                <p className="text-[10px] text-zinc-500">Tujuan</p>
+                <p className="text-[10px] text-zinc-500">{t.destination}</p>
                 <p className="text-[12.5px] font-bold">Malang</p>
                 <p className="font-mono text-[10.5px] text-zinc-600">{train.arr} WIB</p>
               </div>
@@ -421,7 +518,7 @@ function TicketView({ train, seat }: { train: (typeof schedules)[number]; seat: 
               ))}
             </div>
             <p className="mt-1.5 text-center text-[9.5px] text-zinc-400">
-              Check-in 30 menit sebelum keberangkatan
+              {t.checkIn}
             </p>
           </div>
         </div>
@@ -446,12 +543,12 @@ function toPath(values: number[], w: number, h: number) {
     .join(" ");
 }
 
-function AdminView() {
+function AdminView({ t }: { t: DemoCopy }) {
   return (
     <div className="flex h-full">
       <aside className="hidden w-36 shrink-0 border-r border-zinc-100 bg-zinc-50/70 p-3 sm:block">
         <p className="mb-3 text-[12px] font-semibold">TravelLink</p>
-        {["Dashboard", "Order list", "Order history", "Routes", "Schedules", "Airlines", "Staff"].map((item, i) => (
+        {t.menu.map((item, i) => (
           <p
             key={item}
             className={`mb-0.5 rounded-md px-2 py-1.5 text-[11px] ${
@@ -466,9 +563,9 @@ function AdminView() {
         <p className="text-[13px] font-semibold">Dashboard</p>
         <div className="mt-3 grid grid-cols-3 gap-2">
           {[
-            ["Total Tickets Sold", "1.284", "+12%"],
-            ["Revenue", "Rp 48,6 jt", "+8%"],
-            ["Total Booked", "912", "+5%"],
+            [t.totalSold, t.number(1284), "+12%"],
+            [t.revenue, t.revenueValue, "+8%"],
+            [t.totalBooked, "912", "+5%"],
           ].map(([k, v, d]) => (
             <div key={k} className="rounded-lg border border-zinc-200 p-2.5">
               <p className="truncate text-[9.5px] text-zinc-500">{k}</p>
@@ -481,13 +578,13 @@ function AdminView() {
         </div>
         <div className="mt-3 rounded-lg border border-zinc-200 p-3">
           <div className="mb-2 flex items-center justify-between text-[10.5px]">
-            <span className="font-medium">Penjualan tiket</span>
+            <span className="font-medium">{t.sales}</span>
             <span className="flex items-center gap-3 text-zinc-500">
               <span className="flex items-center gap-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-blue-500" /> Sold
+                <span className="h-1.5 w-1.5 rounded-full bg-blue-500" /> {t.sold}
               </span>
               <span className="flex items-center gap-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-400" /> Booked
+                <span className="h-1.5 w-1.5 rounded-full bg-amber-400" /> {t.booked}
               </span>
             </span>
           </div>
@@ -516,7 +613,7 @@ function AdminView() {
           </svg>
         </div>
         <p className="mt-2 flex items-center gap-1.5 text-[10px] text-zinc-400">
-          <Users className="h-3 w-3" /> Sample data
+          <Users className="h-3 w-3" /> {t.sample}
         </p>
       </div>
     </div>

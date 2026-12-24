@@ -133,7 +133,7 @@ const jsonLd = {
       name: "AoiXsy",
       alternateName: ["AoiXsy Portfolio", "Flexsy Bilbis Portfolio"],
       description: siteDescription,
-      inLanguage: "en",
+      inLanguage: ["en", "id"],
       publisher: { "@id": `${siteUrl}/#person` },
     },
     {

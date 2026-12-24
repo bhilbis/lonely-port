@@ -7,10 +7,8 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { achievements, capabilities, experience, techMarquee } from "@/lib/data";
-
-const statement =
-  "I started writing code in 2022 and never really stopped. Today I build the whole thing: the interface people touch, the API behind it, and the database that remembers it all. I care about clean code, layouts that hold up on any screen, and backends that keep working when nobody is watching.";
+import { techMarquee } from "@/lib/data";
+import type { HomeCopy } from "@/lib/home";
 
 function Word({
   children,
@@ -29,7 +27,7 @@ function Word({
   );
 }
 
-function RevealStatement() {
+function RevealStatement({ statement }: { statement: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -110,33 +108,33 @@ function Row({
   );
 }
 
-export function AboutSection() {
+export function AboutSection({ c }: { c: HomeCopy }) {
   return (
     <section id="about" className="relative px-5 pb-16 pt-28 sm:px-8 lg:px-10 lg:pt-40">
       <div className="grid gap-10 lg:grid-cols-[minmax(180px,0.3fr)_1fr] lg:gap-10">
         <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-          (03) About
+          (03) {c.about.kicker}
         </h2>
-        <RevealStatement />
+        <RevealStatement key={c.about.statement} statement={c.about.statement} />
       </div>
 
       <div className="mt-24 lg:mt-36">
-        <Block label="What I do">
+        <Block label={c.about.whatIDo}>
           <ul>
-            {capabilities.map((c, i) => (
+            {c.capabilities.map((item, i) => (
               <Row
-                key={c.title}
+                key={item.title}
                 left={`0${i + 1}`}
-                title={c.title}
-                sub={c.description}
+                title={item.title}
+                sub={item.description}
               />
             ))}
           </ul>
         </Block>
 
-        <Block label="Experience">
+        <Block label={c.about.experience}>
           <ul>
-            {experience.map((e) => (
+            {c.experience.map((e) => (
               <Row
                 key={e.title}
                 left={e.year.replace(" — ", "–")}
@@ -148,9 +146,9 @@ export function AboutSection() {
           </ul>
         </Block>
 
-        <Block label="Certificates">
+        <Block label={c.about.certificates}>
           <ul>
-            {achievements.map((a) => (
+            {c.achievements.map((a) => (
               <Row
                 key={a.title}
                 left={a.date.split(" — ")[0]}
@@ -161,7 +159,7 @@ export function AboutSection() {
           </ul>
         </Block>
 
-        <Block label="Daily tools">
+        <Block label={c.about.tools}>
           <ul className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-display text-2xl font-medium leading-snug tracking-tight sm:text-3xl">
             {techMarquee.map((t, i) => (
               <li key={t} className="flex items-baseline gap-3">

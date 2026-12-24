@@ -3,30 +3,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { aoivestCaseStudy, type CaseStudy, type Lang } from "@/lib/case-study";
 import { visible } from "@/lib/draft";
+import { pageMetadata, paths, workHref } from "@/lib/paths";
 import { Copy, OutLink, PageSection, PageShell, Rows } from "./page-shell";
 import { AoivestShowcase } from "./work/aoivest-showcase";
 
 export function caseStudyMetadata(lang: Lang): Metadata {
   const c = aoivestCaseStudy[lang];
-  return {
+  return pageMetadata({
+    lang,
+    page: paths.caseStudy,
     title: c.metaTitle,
     description: c.metaDescription,
-    alternates: {
-      canonical: c.path,
-      languages: {
-        id: aoivestCaseStudy.id.path,
-        en: aoivestCaseStudy.en.path,
-      },
-    },
-    openGraph: {
-      title: `${c.metaTitle} — AoiXsy`,
-      description: c.metaDescription,
-      url: c.path,
-      siteName: "AoiXsy Portfolio",
-      locale: lang === "id" ? "id_ID" : "en_US",
-      type: "article",
-    },
-  };
+    type: "article",
+  });
 }
 
 function Paragraphs({ body }: { body: CaseStudy["sections"]["problem"]["body"] }) {
@@ -50,10 +39,10 @@ export function CaseStudyPage({ lang }: { lang: Lang }) {
       lang={lang}
       cta={c.cta}
       nav={[
-        { label: lang === "id" ? "Proyek" : "Work", href: "/#work" },
-        { label: lang === "id" ? "Jasa" : "Services", href: lang === "id" ? "/jasa" : "/services" },
-        { label: c.otherLang.lang.toUpperCase(), href: c.otherLang.path, lang: c.otherLang.lang },
+        { label: lang === "id" ? "Proyek" : "Work", href: workHref(lang) },
+        { label: lang === "id" ? "Jasa" : "Services", href: paths.services[lang] },
       ]}
+      languages={paths.caseStudy}
     >
       <div className="px-5 pb-12 pt-10 sm:px-8 lg:px-10 lg:pt-16">
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">

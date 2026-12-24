@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
+import type { HomeCopy } from "@/lib/home";
 
 const KEY = "aoixsy-intro-seen";
 
@@ -10,7 +11,13 @@ const KEY = "aoixsy-intro-seen";
  * Short counter intro (about 1.3 s), shown once per browser session.
  * Calls onDone when the page can start its own entrance.
  */
-export function IntroLoader({ onDone }: { onDone: () => void }) {
+export function IntroLoader({
+  c,
+  onDone,
+}: {
+  c: HomeCopy["intro"];
+  onDone: () => void;
+}) {
   const [show, setShow] = useState(true);
   const [count, setCount] = useState(0);
 
@@ -69,8 +76,8 @@ export function IntroLoader({ onDone }: { onDone: () => void }) {
             }}
           />
           <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] opacity-70">
-            <span>AoiXsy — Portfolio</span>
-            <span>Loading</span>
+            <span>AoiXsy — {c.name}</span>
+            <span>{c.loading}</span>
           </div>
           <div className="flex items-end justify-between">
             <Image

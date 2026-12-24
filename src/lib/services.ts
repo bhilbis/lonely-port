@@ -1,11 +1,11 @@
-import type { Lang } from "./case-study";
+import { paths, type Lang } from "./paths";
 
 /**
  * Copy for the services page, in Indonesian (/jasa) and English (/services).
  * Every price, time and term lives once in `terms`, so the two languages
  * cannot drift apart.
  */
-const terms = {
+export const terms = {
   onePage: { price: 750_000, days: [3, 5] },
   fivePages: { price: 1_500_000, days: [5, 10] },
   webApp: { price: 3_500_000, weeks: [2, 4] },
@@ -19,7 +19,7 @@ const rp = {
   id: (n: number) => `Rp${n.toLocaleString("id-ID")}`,
   en: (n: number) => `Rp${n.toLocaleString("en-US")}`,
 };
-const span = {
+export const span = {
   id: ([a, b]: readonly [number, number], unit: string) => `${a} sampai ${b} ${unit}`,
   en: ([a, b]: readonly [number, number], unit: string) => `${a} to ${b} ${unit}`,
 };
@@ -33,7 +33,6 @@ export interface ServicesCopy {
   metaTitle: string;
   metaDescription: string;
   nav: { work: string; caseStudy: string; caseStudyHref: string };
-  languageLabel: string;
   hero: {
     kicker: string;
     title: string;
@@ -84,12 +83,11 @@ export interface ServicesCopy {
 }
 
 const id: ServicesCopy = {
-  path: "/jasa",
+  path: paths.services.id,
   metaTitle: "Jasa Pembuatan Website dan Aplikasi",
   metaDescription:
     "Flexsy Bilbis membuat website usaha, aplikasi web, dan aplikasi mobile Flutter. Harga mulai tertulis jelas, konsultasi langsung lewat WhatsApp.",
-  nav: { work: "Proyek", caseStudy: "Studi kasus", caseStudyHref: "/studi-kasus/aoivest" },
-  languageLabel: "Pilih bahasa",
+  nav: { work: "Proyek", caseStudy: "Studi kasus", caseStudyHref: paths.caseStudy.id },
   hero: {
     kicker: "Jasa website dan aplikasi",
     title: "Website dan aplikasi yang",
@@ -248,12 +246,11 @@ const id: ServicesCopy = {
 };
 
 const en: ServicesCopy = {
-  path: "/services",
+  path: paths.services.en,
   metaTitle: "Website and App Development Services",
   metaDescription:
     "Flexsy Bilbis builds business websites, web apps and Flutter mobile apps. Starting prices in plain sight, and you can talk directly on WhatsApp.",
-  nav: { work: "Work", caseStudy: "Case study", caseStudyHref: "/case-study/aoivest" },
-  languageLabel: "Choose a language",
+  nav: { work: "Work", caseStudy: "Case study", caseStudyHref: paths.caseStudy.en },
   hero: {
     kicker: "Website and app services",
     title: "Websites and apps that",

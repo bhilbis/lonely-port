@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useInView, useReducedMotion } from "motion/react";
 import { Pause, Play } from "lucide-react";
+import type { Lang } from "@/lib/paths";
 import { cn } from "@/lib/utils";
 import { Stage, StageControls } from "./frames";
 
@@ -25,7 +26,9 @@ export interface ShowcaseVideo {
   tall: string;
   tallPoster: string;
   /** What the video shows, for people who cannot see it. */
-  alt: string;
+  alt: Record<Lang, string>;
+  /** Lines for viewers who do not read the language on screen, by start time. */
+  captions?: Partial<Record<Lang, readonly (readonly [number, string])[]>>;
 }
 
 const productTour: ShowcaseVideo = {
@@ -33,10 +36,31 @@ const productTour: ShowcaseVideo = {
   widePoster: "/projects/aoivest/poster-wide.webp",
   tall: "/projects/aoivest/demo-tall.mp4",
   tallPoster: "/projects/aoivest/poster-tall.webp",
-  alt: "aoivest tour: a typed message becomes a draft transaction, saving it updates the balance, then category budgets and a GPA calculated from credits.",
+  alt: {
+    en: "aoivest tour: a typed message becomes a draft transaction, saving it updates the balance, then category budgets and a GPA calculated from credits.",
+    id: "Tur aoivest: pesan yang diketik menjadi draf transaksi, saldo berubah setelah disimpan, lalu anggaran per kategori dan IPK yang dihitung dari SKS.",
+  },
+  // The recording is in Indonesian.
+  captions: {
+    en: [
+      [0, "Pocket money gone, and no idea what your GPA is?"],
+      [3, "Sign in with Google. No credit card needed."],
+      [5, "Every balance is on the home screen."],
+      [8, "1. Income: type it like a normal chat."],
+      [12.4, "Save it, and the Mandiri balance goes up."],
+      [15, "2. Expense: the assistant prepares a draft."],
+      [18.6, "Press Save, and the balance goes down."],
+      [22, "3. Transfer: moving money between accounts counts too."],
+      [26, "Both balances change."],
+      [28, "4. Budgets: the food budget changes as well."],
+      [30.4, "A budget that is almost used up stands out."],
+      [33, "5. Courses: GPA is calculated from credits."],
+      [39, "aoivest. Free, without ads."],
+    ],
+  },
 };
 
-const copy = {
+const copy: Record<Lang, Record<"note" | "play" | "pause" | "empty", string>> = {
   en: {
     note: "Product tour · Sample data",
     play: "Play video",
@@ -56,7 +80,7 @@ export function AoivestShowcase({
   lang = "en",
 }: {
   video?: ShowcaseVideo | null;
-  lang?: keyof typeof copy;
+  lang?: Lang;
 }) {
   const t = copy[lang];
   const rootRef = useRef<HTMLDivElement>(null);
@@ -65,6 +89,10 @@ export function AoivestShowcase({
   // null until the visitor presses the button; then their choice wins.
   const [choice, setChoice] = useState<boolean | null>(null);
   const playing = choice ?? !reduceMotion;
+  const captions = video?.captions?.[lang];
+  const [line, setLine] = useState(0);
+  const onTime = (time: number) =>
+    setLine(captions ? Math.max(0, captions.findLastIndex(([start]) => time >= start)) : 0);
 
   return (
     <div ref={rootRef} className="w-full">
@@ -74,7 +102,8 @@ export function AoivestShowcase({
             <Clip
               src={video.wide}
               poster={video.widePoster}
-              alt={video.alt}
+              alt={video.alt[lang]}
+              onTime={onTime}
               active={inView && playing}
               className="absolute inset-0 hidden sm:block"
               sizes="(max-width: 1024px) 100vw, 60vw"
@@ -82,7 +111,8 @@ export function AoivestShowcase({
             <Clip
               src={video.tall}
               poster={video.tallPoster}
-              alt={video.alt}
+              alt={video.alt[lang]}
+              onTime={onTime}
               active={inView && playing}
               className="absolute left-1/2 top-1/2 aspect-[9/16] h-[92%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[10px] shadow-[0_30px_60px_-35px_rgba(10,12,18,0.6)] sm:hidden"
               sizes="60vw"
@@ -95,7 +125,10 @@ export function AoivestShowcase({
         )}
       </Stage>
 
-      <StageControls note={t.note}>
+      <StageControls
+        note={t.note}
+        caption={captions && (captions[line] ?? captions[0])[1]}
+      >
         {video && (
           <button
             type="button"
@@ -124,6 +157,7 @@ function Clip({
   poster,
   alt,
   active,
+  onTime,
   className,
   sizes,
 }: {
@@ -131,6 +165,7 @@ function Clip({
   poster: string;
   alt: string;
   active: boolean;
+  onTime: (seconds: number) => void;
   className?: string;
   sizes: string;
 }) {
@@ -167,6 +202,7 @@ function Clip({
         aria-hidden
         tabIndex={-1}
         onPlaying={() => setStarted(true)}
+        onTimeUpdate={(e) => onTime(e.currentTarget.currentTime)}
         className={cn(
           "absolute inset-0 h-full w-full object-contain transition-opacity duration-300",
           started ? "opacity-100" : "opacity-0"

@@ -11,15 +11,19 @@ import {
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { allProjects, socialLinks, type ProjectItem } from "@/lib/data";
+import type { HomeCopy } from "@/lib/home";
+import type { Lang } from "@/lib/paths";
 import { AoivestShowcase } from "./aoivest-showcase";
 import { TicketingDemo } from "./ticketing-demo";
 import { PeripheralShowcase } from "./peripheral-showcase";
 
-const showcases: Record<string, React.ReactNode> = {
-  aoivest: <AoivestShowcase />,
-  "ticketing-app": <TicketingDemo />,
-  peripheral: <PeripheralShowcase />,
-};
+function Showcase({ id, lang }: { id: string; lang: Lang }) {
+  if (id === "aoivest") return <AoivestShowcase lang={lang} />;
+  if (id === "ticketing-app") return <TicketingDemo lang={lang} />;
+  return <PeripheralShowcase lang={lang} />;
+}
+
+type WorkProps = { lang: Lang; c: HomeCopy };
 
 const projectLink = "group inline-flex items-center gap-2";
 const projectLinkText =
@@ -47,7 +51,7 @@ function ProjectHead({ project, n }: { project: ProjectItem; n: number }) {
   );
 }
 
-function ProjectBody({ project }: { project: ProjectItem }) {
+function ProjectBody({ project, t }: { project: ProjectItem; t: HomeCopy["work"] }) {
   return (
     <div className="flex flex-1 flex-col">
       <p className="mt-6 max-w-[46ch] text-[15px] leading-relaxed text-foreground/80 lg:[@media(max-height:700px)]:line-clamp-4">
@@ -77,13 +81,13 @@ function ProjectBody({ project }: { project: ProjectItem }) {
               rel="noreferrer"
               className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-5 text-brand-foreground transition-opacity hover:opacity-90"
             >
-              Open {new URL(project.demoUrl).host}
+              {t.open} {new URL(project.demoUrl).host}
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           )}
           {project.caseStudyUrl && (
             <Link href={project.caseStudyUrl} className={projectLink}>
-              <span className={projectLinkText}>Read the case study</span>
+              <span className={projectLinkText}>{t.readCase}</span>
             </Link>
           )}
           {project.githubUrl && (
@@ -93,7 +97,7 @@ function ProjectBody({ project }: { project: ProjectItem }) {
               rel="noreferrer"
               className={projectLink}
             >
-              <span className={projectLinkText}>Source on GitHub</span>
+              <span className={projectLinkText}>{t.source}</span>
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           )}
@@ -103,44 +107,52 @@ function ProjectBody({ project }: { project: ProjectItem }) {
   );
 }
 
-function ProjectInfo({ project, n }: { project: ProjectItem; n: number }) {
+function ProjectInfo({
+  project,
+  n,
+  t,
+}: {
+  project: ProjectItem;
+  n: number;
+  t: HomeCopy["work"];
+}) {
   return (
     <div className="flex h-full flex-col">
       <ProjectHead project={project} n={n} />
-      <ProjectBody project={project} />
+      <ProjectBody project={project} t={t} />
     </div>
   );
 }
 
-function WorkIntro() {
+function WorkIntro({ t }: { t: HomeCopy["work"] }) {
   return (
     <div className="flex h-full flex-col justify-between gap-6">
       <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-        (02) Selected work
+        (02) {t.kicker}
       </p>
       <div>
         <h2 className="font-display text-[clamp(3.4rem,9vw,9rem)] font-semibold leading-[0.86] tracking-[-0.05em]">
-          Things
+          {t.title}
           <br />
-          I&apos;ve <span className="font-serif font-normal italic tracking-[-0.02em]">shipped</span>
+          {t.titleSecond}{" "}
+          <span className="font-serif font-normal italic tracking-[-0.02em]">{t.titleAccent}</span>
         </h2>
         <p className="mt-6 max-w-[38ch] text-[15px] leading-relaxed text-muted-foreground">
-          Three builds shown at work: a live product of my own, a booking web
-          app you can click through, and real screens from a Flutter store.
+          {t.lead}
         </p>
       </div>
       <p className="hidden font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground lg:block">
-        Scroll →
+        {t.scroll} →
       </p>
     </div>
   );
 }
 
-function WorkOutro() {
+function WorkOutro({ t }: { t: HomeCopy["work"] }) {
   return (
     <div className="flex h-full flex-col justify-end">
       <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-        More builds
+        {t.more}
       </p>
       <a
         href={socialLinks.github}
@@ -154,15 +166,14 @@ function WorkOutro() {
         <ArrowUpRight className="mb-2 h-10 w-10 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 lg:h-14 lg:w-14" />
       </a>
       <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-muted-foreground">
-        Want to see how I write code before we work together? My public
-        repositories are open to read.
+        {t.moreText}
       </p>
     </div>
   );
 }
 
 /* Desktop: the section pins and the work slides sideways as you scroll. */
-function HorizontalWork() {
+function HorizontalWork({ lang, c }: WorkProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [distance, setDistance] = useState(0);
@@ -217,21 +228,21 @@ function HorizontalWork() {
           className="flex h-full w-max items-stretch pb-20 pt-28"
         >
           <div className="w-[34vw] shrink-0 pl-10 pr-16">
-            <WorkIntro />
+            <WorkIntro t={c.work} />
           </div>
-          {allProjects.map((p, i) => (
+          {c.projects.map((p, i) => (
             <article
               key={p.id}
               className="grid h-full w-[92vw] max-w-[1500px] shrink-0 grid-cols-[minmax(300px,0.36fr)_1fr] gap-12 overflow-hidden border-l border-border px-10"
             >
-              <ProjectInfo project={p} n={i + 1} />
+              <ProjectInfo project={p} n={i + 1} t={c.work} />
               <div className="flex flex-col justify-center">
-                {showcases[p.id]}
+                <Showcase id={p.id} lang={lang} />
               </div>
             </article>
           ))}
           <div className="w-[40vw] shrink-0 border-l border-border px-10">
-            <WorkOutro />
+            <WorkOutro t={c.work} />
           </div>
         </motion.div>
 
@@ -245,7 +256,7 @@ function HorizontalWork() {
               className="absolute inset-y-0 left-0 bg-foreground"
             />
           </div>
-          <span>Selected work</span>
+          <span>{c.work.label}</span>
         </div>
       </div>
     </section>
@@ -253,12 +264,12 @@ function HorizontalWork() {
 }
 
 /* Phones and tablets: the same content, stacked. */
-function StackedWork() {
+function StackedWork({ lang, c }: WorkProps) {
   return (
     <section className="relative px-5 py-24 sm:px-8 lg:hidden">
-      <WorkIntro />
+      <WorkIntro t={c.work} />
       <div className="mt-16 space-y-24">
-        {allProjects.map((p, i) => (
+        {c.projects.map((p, i) => (
           <motion.article
             key={p.id}
             initial={{ opacity: 0, y: 40 }}
@@ -268,23 +279,23 @@ function StackedWork() {
             className="flex flex-col"
           >
             <ProjectHead project={p} n={i + 1} />
-            <div className="mt-8">{showcases[p.id]}</div>
-            <ProjectBody project={p} />
+            <div className="mt-8"><Showcase id={p.id} lang={lang} /></div>
+            <ProjectBody project={p} t={c.work} />
           </motion.article>
         ))}
       </div>
       <div className="mt-24 border-t border-border pt-10">
-        <WorkOutro />
+        <WorkOutro t={c.work} />
       </div>
     </section>
   );
 }
 
-export function WorkSection() {
+export function WorkSection({ lang, c }: WorkProps) {
   return (
     <div id="work" className="scroll-mt-0">
-      <HorizontalWork />
-      <StackedWork />
+      <HorizontalWork lang={lang} c={c} />
+      <StackedWork lang={lang} c={c} />
     </div>
   );
 }

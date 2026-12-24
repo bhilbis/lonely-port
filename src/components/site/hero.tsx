@@ -7,6 +7,7 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
+import type { HomeCopy } from "@/lib/home";
 import { useLenis } from "@/lib/hooks/use-lenis-scroll";
 import { scrollToHash } from "./scroll-to";
 
@@ -23,7 +24,7 @@ const WD_MAX = 100;
  * the pointer (thin and narrow far away, heavy and wide close by). On touch
  * screens a slow wave runs through the letters instead.
  */
-export function Hero({ ready }: { ready: boolean }) {
+export function Hero({ c, ready }: { c: HomeCopy["hero"]; ready: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const lettersRef = useRef<HTMLSpanElement[]>([]);
   const reduceMotion = useReducedMotion();
@@ -111,7 +112,7 @@ export function Hero({ ready }: { ready: boolean }) {
         className="mx-auto grid w-full max-w-[1600px] grid-cols-[1fr_auto] gap-4 border-t border-border pt-4 font-mono text-[11px] uppercase leading-relaxed tracking-[0.16em] text-muted-foreground md:grid-cols-4"
       >
         <p>
-          <span className="text-brand">(01)</span> Portfolio
+          <span className="text-brand">(01)</span> {c.kicker}
           <br />© 2022 — 2026
         </p>
         <p className="hidden md:block">
@@ -126,10 +127,10 @@ export function Hero({ ready }: { ready: boolean }) {
         </p>
         <p className="text-right">
           <span className="inline-flex items-center gap-2 text-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Open to work
+            <span className="h-1.5 w-1.5 rounded-full bg-brand" /> {c.open}
           </span>
           <br />
-          Freelance & full-time
+          {c.openFor}
         </p>
       </motion.div>
 
@@ -139,7 +140,7 @@ export function Hero({ ready }: { ready: boolean }) {
         className="mx-auto my-auto flex w-full max-w-[1600px] select-none flex-col py-10 font-display leading-[0.82] tracking-[-0.045em] text-[min(38vw,22svh)] sm:py-6 md:flex-row md:justify-between md:gap-[0.12em] md:text-[min(22vw,38svh,24rem)]"
       >
         <span className="sr-only">
-          Flexsy Bilbis, full-stack software developer
+          {c.name}
         </span>
         {lines.map((word, li) => (
           <React.Fragment key={word}>
@@ -186,9 +187,8 @@ export function Hero({ ready }: { ready: boolean }) {
         className="mx-auto grid w-full max-w-[1600px] gap-6 md:grid-cols-12 md:items-end"
       >
         <p className="text-balance text-lg leading-snug md:col-span-6 md:text-2xl">
-          I build web apps with Next.js & Laravel and mobile apps with Flutter,
-          from the <em className="font-serif text-[1.08em] italic">first sketch</em> to
-          the database behind it.
+          {c.lead}{" "}
+          <em className="font-serif text-[1.08em] italic">{c.leadAccent}</em> {c.leadEnd}
         </p>
         <div className="flex items-end justify-between md:col-span-6 md:justify-end md:gap-10">
           <p className="font-mono text-[11px] uppercase leading-relaxed tracking-[0.16em] text-muted-foreground">
@@ -203,7 +203,7 @@ export function Hero({ ready }: { ready: boolean }) {
               scrollToHash(lenis, "#work");
             }}
             className="group flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-foreground/25 transition-colors hover:border-brand hover:bg-brand hover:text-brand-foreground"
-            aria-label="Scroll to work"
+            aria-label={c.scroll}
           >
             <span className="font-mono text-lg transition-transform duration-300 group-hover:translate-y-0.5">
               ↓

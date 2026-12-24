@@ -1,6 +1,7 @@
 import type { Todo } from "./draft";
+import { paths, type Lang } from "./paths";
 
-export type Lang = "id" | "en";
+export type { Lang };
 type Text = string | Todo;
 
 export interface CaseStudy {
@@ -27,7 +28,7 @@ export interface CaseStudy {
 
 const id: CaseStudy = {
   lang: "id",
-  path: "/studi-kasus/aoivest",
+  path: paths.caseStudy.id,
   metaTitle: "Studi kasus aoivest",
   metaDescription:
     "Bagaimana aoivest menggabungkan catatan uang jajan dan IPK mahasiswa di satu aplikasi web, dengan asisten yang hanya menyiapkan draf.",
@@ -108,7 +109,7 @@ const id: CaseStudy = {
     },
   },
   openApp: "Buka aoivest.app",
-  otherLang: { label: "Read in English", path: "/case-study/aoivest", lang: "en" },
+  otherLang: { label: "Read in English", path: paths.caseStudy.en, lang: "en" },
   cta: {
     title: "Punya proses yang masih dicatat di chat dan spreadsheet?",
     button: "Bahas lewat WhatsApp",
@@ -118,7 +119,7 @@ const id: CaseStudy = {
 
 const en: CaseStudy = {
   lang: "en",
-  path: "/case-study/aoivest",
+  path: paths.caseStudy.en,
   metaTitle: "aoivest case study",
   metaDescription:
     "How aoivest brings student spending and GPA into one web app, with an assistant that only ever prepares drafts.",
@@ -199,7 +200,7 @@ const en: CaseStudy = {
     },
   },
   openApp: "Open aoivest.app",
-  otherLang: { label: "Baca dalam bahasa Indonesia", path: "/studi-kasus/aoivest", lang: "id" },
+  otherLang: { label: "Baca dalam bahasa Indonesia", path: paths.caseStudy.id, lang: "id" },
   cta: {
     title: "Still running a process on chats and spreadsheets?",
     button: "Talk on WhatsApp",
