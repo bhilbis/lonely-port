@@ -51,7 +51,7 @@ export function CaseStudyPage({ lang }: { lang: Lang }) {
       cta={c.cta}
       nav={[
         { label: lang === "id" ? "Proyek" : "Work", href: "/#work" },
-        { label: lang === "id" ? "Jasa" : "Services", href: "/jasa", lang: "id" },
+        { label: lang === "id" ? "Jasa" : "Services", href: lang === "id" ? "/jasa" : "/services" },
         { label: c.otherLang.lang.toUpperCase(), href: c.otherLang.path, lang: c.otherLang.lang },
       ]}
     >

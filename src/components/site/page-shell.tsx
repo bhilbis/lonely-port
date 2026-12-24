@@ -10,11 +10,14 @@ import { WhatsAppButton } from "./whatsapp-button";
 export function PageShell({
   lang,
   nav,
+  languages,
   cta,
   children,
 }: {
   lang: "id" | "en";
-  nav: { label: string; href: string; lang?: string }[];
+  nav: { label: string; href: string; lang?: string; className?: string }[];
+  /** Shows an ID / EN switch between the two versions of the page. */
+  languages?: { label: string; paths: Record<"id" | "en", string> };
   cta: { title: string; button: string; message: string };
   children: React.ReactNode;
 }) {
@@ -32,11 +35,35 @@ export function PageShell({
               key={l.href}
               href={l.href}
               hrefLang={l.lang}
-              className="py-3 transition-colors hover:text-foreground"
+              className={cn("py-3 transition-colors hover:text-foreground", l.className)}
             >
               {l.label}
             </Link>
           ))}
+          {languages && (
+            <div
+              role="group"
+              aria-label={languages.label}
+              className="flex items-center rounded-full border border-border p-0.5"
+            >
+              {(["id", "en"] as const).map((l) => (
+                <Link
+                  key={l}
+                  href={languages.paths[l]}
+                  hrefLang={l}
+                  lang={l}
+                  aria-label={l === "id" ? "Bahasa Indonesia" : "English"}
+                  aria-current={l === lang ? "page" : undefined}
+                  className={cn(
+                    "flex h-9 min-w-10 items-center justify-center rounded-full px-2.5 transition-colors",
+                    l === lang ? "bg-foreground text-background" : "hover:text-foreground"
+                  )}
+                >
+                  {l}
+                </Link>
+              ))}
+            </div>
+          )}
         </nav>
       </header>
 
@@ -64,25 +91,40 @@ export function PageShell({
   );
 }
 
-/** Two-column row with the section label on the left, as on the home page. */
+/**
+ * Two-column row with the section label on the left, as on the home page.
+ * With an `id` it is a link target and a stop on the ScrollThread: the label
+ * stays in view beside the section and is highlighted while it is being read.
+ */
 export function PageSection({
+  id,
   label,
   title,
   children,
 }: {
+  id?: string;
   label: string;
   title?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section className="px-5 sm:px-8 lg:px-10">
-      <div className="grid gap-6 border-t border-border py-14 md:grid-cols-[minmax(160px,0.3fr)_1fr] md:gap-10 lg:py-20">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+    <section id={id} className="group/section px-5 sm:px-8 lg:px-10">
+      <div data-thread-bend className="grid gap-6 border-t border-border py-14 md:grid-cols-[minmax(160px,0.3fr)_1fr] md:gap-10 lg:py-20">
+        <p
+          className={cn(
+            "font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground",
+            id &&
+              "transition-colors duration-300 group-data-[current]/section:text-foreground md:sticky md:top-8 md:self-start"
+          )}
+        >
           {label}
         </p>
-        <div className="min-w-0">
+        <div data-thread-col className="min-w-0">
           {title && (
-            <h2 className="mb-8 max-w-[22ch] text-balance font-display text-[clamp(1.9rem,4vw,3.4rem)] font-semibold leading-none tracking-[-0.04em]">
+            <h2
+              data-thread-node={id ? "" : undefined}
+              className="mb-8 max-w-[22ch] text-balance font-display text-[clamp(1.9rem,4vw,3.4rem)] font-semibold leading-none tracking-[-0.04em]"
+            >
               {title}
             </h2>
           )}

@@ -79,8 +79,7 @@ export function SiteHeader() {
               ))}
               <li>
                 <Link
-                  href="/jasa"
-                  hrefLang="id"
+                  href="/services"
                   className="group relative font-mono text-[11px] uppercase tracking-[0.18em]"
                 >
                   Services
@@ -164,8 +163,7 @@ export function SiteHeader() {
                 transition={{ delay: 0.39, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Link
-                  href="/jasa"
-                  hrefLang="id"
+                  href="/services"
                   className="flex items-baseline gap-4 font-display text-5xl font-semibold tracking-tight min-[380px]:text-6xl"
                 >
                   <span className="font-mono text-xs opacity-50">05</span>

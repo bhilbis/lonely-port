@@ -25,12 +25,23 @@ import { BrowserFrame, Stage, StageControls, StageTab } from "./frames";
 
 type View = "search" | "seat" | "ticket" | "admin";
 
-const views: { id: View; label: string; url: string }[] = [
-  { id: "search", label: "Search", url: "demo.travellink.example/kereta-api" },
-  { id: "seat", label: "Seat map", url: "demo.travellink.example/kereta-api/12/schedule/4" },
-  { id: "ticket", label: "E-ticket", url: "demo.travellink.example/myaccount/bookings" },
-  { id: "admin", label: "Admin", url: "demo.travellink.example/admin/dashboard" },
+const views: { id: View; url: string }[] = [
+  { id: "search", url: "demo.travellink.example/kereta-api" },
+  { id: "seat", url: "demo.travellink.example/kereta-api/12/schedule/4" },
+  { id: "ticket", url: "demo.travellink.example/myaccount/bookings" },
+  { id: "admin", url: "demo.travellink.example/admin/dashboard" },
 ];
+
+const copy = {
+  en: {
+    note: "Live demo · sample data · click around",
+    views: { search: "Search", seat: "Seat map", ticket: "E-ticket", admin: "Admin" },
+  },
+  id: {
+    note: "Demo langsung · data contoh · silakan klik",
+    views: { search: "Cari", seat: "Kursi", ticket: "E-tiket", admin: "Admin" },
+  },
+};
 
 const schedules = [
   { id: 1, name: "Penataran", cls: "Ekonomi", dep: "06:15", arr: "08:20", price: "Rp 12.000" },
@@ -43,7 +54,15 @@ const seatLetters = ["A", "B", "C", "D", "E", "F"];
 
 const AUTO_MS = 5200;
 
-export function TicketingDemo() {
+export function TicketingDemo({
+  lang = "en",
+  note,
+}: {
+  lang?: keyof typeof copy;
+  /** Shown before the standard note, for pages that need more context. */
+  note?: string;
+}) {
+  const t = copy[lang];
   const rootRef = useRef<HTMLDivElement>(null);
   const inView = useInView(rootRef, { amount: 0.4 });
   const reduceMotion = useReducedMotion();
@@ -130,10 +149,10 @@ export function TicketingDemo() {
         )}
       </Stage>
 
-      <StageControls note="Live demo · sample data · click around">
+      <StageControls note={note ? `${note} · ${t.note}` : t.note}>
         {views.map((v, i) => (
           <StageTab key={v.id} active={v.id === view} onClick={() => go(v.id)}>
-            0{i + 1} {v.label}
+            0{i + 1} {t.views[v.id]}
           </StageTab>
         ))}
       </StageControls>

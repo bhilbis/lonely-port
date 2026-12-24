@@ -234,7 +234,6 @@ export const whatsapp = {
     `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
   messages: {
     en: "Hi Flexsy, I saw your portfolio at aoixsy.tech and would like to talk about a project.",
-    id: "Halo Flexsy, saya melihat halaman jasa di aoixsy.tech dan ingin membahas sebuah proyek.",
   },
 };
 
