@@ -5,14 +5,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { socialLinks } from "@/lib/data";
+import { socialLinks, whatsapp } from "@/lib/data";
 import { useWibClock } from "@/components/site/use-wib-clock";
 
 const links = [
+  { label: "WhatsApp", handle: whatsapp.display, href: whatsapp.link(whatsapp.messages.en), external: true },
   { label: "Instagram", handle: "@heyflexsy", href: socialLinks.instagram, external: true },
   { label: "LinkedIn", handle: "Flexsy Bilbis Triwibowo", href: socialLinks.linkedin, external: true },
   { label: "GitHub", handle: "@bhilbis", href: socialLinks.github, external: true },
   { label: "Email", handle: socialLinks.email, href: `mailto:${socialLinks.email}`, external: true },
+  { label: "Services", handle: "Jasa pembuatan website & aplikasi", href: "/jasa", external: false },
   { label: "Portfolio", handle: "Selected work", href: "/", external: false },
   { label: "Older site", handle: "flexsybilbis.vercel.app", href: "https://flexsybilbis.vercel.app/", external: true },
 ];

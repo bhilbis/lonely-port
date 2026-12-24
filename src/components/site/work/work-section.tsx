@@ -8,15 +8,22 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { allProjects, socialLinks, type ProjectItem } from "@/lib/data";
+import { AoivestShowcase } from "./aoivest-showcase";
 import { TicketingDemo } from "./ticketing-demo";
 import { PeripheralShowcase } from "./peripheral-showcase";
 
 const showcases: Record<string, React.ReactNode> = {
+  aoivest: <AoivestShowcase />,
   "ticketing-app": <TicketingDemo />,
   peripheral: <PeripheralShowcase />,
 };
+
+const projectLink = "group inline-flex items-center gap-2";
+const projectLinkText =
+  "border-b border-foreground/30 pb-0.5 transition-colors group-hover:border-brand group-hover:text-brand";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -62,19 +69,35 @@ function ProjectBody({ project }: { project: ProjectItem }) {
         <p className="font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">
           {project.role} — {project.tech.join(" · ")}
         </p>
-        {project.githubUrl && (
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="group mt-4 inline-flex items-center gap-2 text-sm font-medium"
-          >
-            <span className="border-b border-foreground/30 pb-0.5 transition-colors group-hover:border-brand group-hover:text-brand">
-              Source on GitHub
-            </span>
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
-        )}
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
+          {project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-5 text-brand-foreground transition-opacity hover:opacity-90"
+            >
+              Open {new URL(project.demoUrl).host}
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          )}
+          {project.caseStudyUrl && (
+            <Link href={project.caseStudyUrl} className={projectLink}>
+              <span className={projectLinkText}>Read the case study</span>
+            </Link>
+          )}
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className={projectLink}
+            >
+              <span className={projectLinkText}>Source on GitHub</span>
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -102,8 +125,8 @@ function WorkIntro() {
           I&apos;ve <span className="font-serif font-normal italic tracking-[-0.02em]">shipped</span>
         </h2>
         <p className="mt-6 max-w-[38ch] text-[15px] leading-relaxed text-muted-foreground">
-          Two builds shown the way they actually run: a booking web app you
-          can click through, and real screens from a Flutter store.
+          Three builds shown at work: a live product of my own, a booking web
+          app you can click through, and real screens from a Flutter store.
         </p>
       </div>
       <p className="hidden font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground lg:block">
@@ -131,7 +154,8 @@ function WorkOutro() {
         <ArrowUpRight className="mb-2 h-10 w-10 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 lg:h-14 lg:w-14" />
       </a>
       <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-muted-foreground">
-        School projects, experiments and smaller tools live on my GitHub.
+        Want to see how I write code before we work together? My public
+        repositories are open to read.
       </p>
     </div>
   );

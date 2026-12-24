@@ -118,12 +118,14 @@ export function PhoneFrame({
   className,
   sizes = "(max-width: 640px) 60vw, 280px",
   priority = false,
+  loading,
 }: {
   src: string;
   alt: string;
   className?: string;
   sizes?: string;
   priority?: boolean;
+  loading?: "eager" | "lazy";
 }) {
   return (
     <div
@@ -140,6 +142,7 @@ export function PhoneFrame({
           sizes={sizes}
           className="object-cover object-top"
           priority={priority}
+          loading={priority ? undefined : loading}
           draggable={false}
         />
       </div>

@@ -5,10 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { toast } from "sonner";
-import { socialLinks } from "@/lib/data";
+import { socialLinks, whatsapp } from "@/lib/data";
 import { useLenis } from "@/lib/hooks/use-lenis-scroll";
 import { useWibClock } from "./use-wib-clock";
 import { scrollToHash } from "./scroll-to";
+import { WhatsAppButton } from "./whatsapp-button";
 
 const socials = [
   { label: "GitHub", href: socialLinks.github },
@@ -63,16 +64,25 @@ export function ContactSection() {
       <div className="grid gap-12 px-5 pb-10 pt-12 sm:px-8 lg:grid-cols-[1.4fr_1fr] lg:px-10 lg:pt-20">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] opacity-70">
-            Write to me
+            Message me directly
+          </p>
+          <WhatsAppButton
+            message={whatsapp.messages.en}
+            className="mt-4 min-h-14 bg-brand-foreground px-7 text-lg text-brand sm:min-h-16 sm:px-9 sm:text-2xl"
+          >
+            Chat on WhatsApp
+          </WhatsAppButton>
+          <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.16em] opacity-70">
+            Or send an email
           </p>
           <a
             href={`mailto:${socialLinks.email}`}
-            className="group mt-3 inline-flex items-start gap-2 break-all font-display text-[clamp(1.7rem,4.6vw,4rem)] font-medium leading-none tracking-[-0.04em]"
+            className="group mt-3 inline-flex items-start gap-2 break-all font-display text-[clamp(1.35rem,2.6vw,2.3rem)] font-medium leading-none tracking-[-0.03em]"
           >
             <span className="border-b-2 border-current/40 pb-1 transition-colors group-hover:border-current">
               {socialLinks.email}
             </span>
-            <ArrowUpRight className="mt-1 h-7 w-7 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 sm:h-10 sm:w-10" />
+            <ArrowUpRight className="h-6 w-6 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-8 sm:w-8" />
           </a>
           <div className="mt-6">
             <button

@@ -26,10 +26,10 @@ import { BrowserFrame, Stage, StageControls, StageTab } from "./frames";
 type View = "search" | "seat" | "ticket" | "admin";
 
 const views: { id: View; label: string; url: string }[] = [
-  { id: "search", label: "Search", url: "localhost:3000/kereta-api" },
-  { id: "seat", label: "Seat map", url: "localhost:3000/kereta-api/12/schedule/4" },
-  { id: "ticket", label: "E-ticket", url: "localhost:3000/myaccount/bookings" },
-  { id: "admin", label: "Admin", url: "localhost:3000/admin/dashboard" },
+  { id: "search", label: "Search", url: "demo.travellink.example/kereta-api" },
+  { id: "seat", label: "Seat map", url: "demo.travellink.example/kereta-api/12/schedule/4" },
+  { id: "ticket", label: "E-ticket", url: "demo.travellink.example/myaccount/bookings" },
+  { id: "admin", label: "Admin", url: "demo.travellink.example/admin/dashboard" },
 ];
 
 const schedules = [

@@ -4,9 +4,11 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "motion/react";
+import { whatsapp } from "@/lib/data";
 import { useLenis } from "@/lib/hooks/use-lenis-scroll";
 import { useWibClock } from "./use-wib-clock";
 import { scrollToHash } from "./scroll-to";
+import { WhatsAppButton } from "./whatsapp-button";
 
 const links = [
   { label: "Work", href: "#work" },
@@ -42,7 +44,7 @@ export function SiteHeader() {
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 text-white mix-blend-difference">
-        <div className="mx-auto grid h-16 max-w-[1600px] grid-cols-2 items-center px-5 sm:px-8 md:grid-cols-3">
+        <div className="mx-auto grid h-16 max-w-[1600px] grid-cols-[auto_1fr] items-center px-5 sm:px-8 xl:grid-cols-[1fr_auto_1fr]">
           <a
             href="#top"
             onClick={(e) => go(e, "#top")}
@@ -51,7 +53,7 @@ export function SiteHeader() {
             AoiXsy<span className="align-super text-[9px]">®</span>
           </a>
 
-          <p className="hidden justify-self-center font-mono text-[11px] uppercase tracking-[0.18em] md:block">
+          <p className="hidden justify-self-center font-mono text-[11px] uppercase tracking-[0.18em] xl:block">
             East Java, ID{" "}
             <span suppressHydrationWarning>{time ? `— ${time} WIB` : ""}</span>
           </p>
@@ -70,6 +72,26 @@ export function SiteHeader() {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/jasa"
+                  hrefLang="id"
+                  className="group relative font-mono text-[11px] uppercase tracking-[0.18em]"
+                >
+                  Services
+                  <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-300 group-hover:origin-left group-hover:scale-x-100" />
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={whatsapp.link(whatsapp.messages.en)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full border border-current px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em]"
+                >
+                  WhatsApp
+                </a>
+              </li>
             </ul>
             <button
               type="button"
@@ -124,15 +146,35 @@ export function SiteHeader() {
                   <a
                     href={l.href}
                     onClick={(e) => go(e, l.href)}
-                    className="flex items-baseline gap-4 font-display text-6xl font-semibold tracking-tight"
+                    className="flex items-baseline gap-4 font-display text-5xl font-semibold tracking-tight min-[380px]:text-6xl"
                   >
                     <span className="font-mono text-xs opacity-50">0{i + 1}</span>
                     {l.label}
                   </a>
                 </motion.li>
               ))}
+              <motion.li
+                initial={{ y: 40, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.39, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Link
+                  href="/jasa"
+                  hrefLang="id"
+                  className="flex items-baseline gap-4 font-display text-5xl font-semibold tracking-tight min-[380px]:text-6xl"
+                >
+                  <span className="font-mono text-xs opacity-50">05</span>
+                  Services
+                </Link>
+              </motion.li>
             </ul>
-            <div className="mt-10 flex items-center justify-between border-t border-background/20 pt-5 font-mono text-[11px] uppercase tracking-[0.18em] opacity-70">
+            <WhatsAppButton
+              message={whatsapp.messages.en}
+              className="mt-8 self-start bg-brand text-brand-foreground"
+            >
+              Chat on WhatsApp
+            </WhatsAppButton>
+            <div className="mt-8 flex items-center justify-between border-t border-background/20 pt-5 font-mono text-[11px] uppercase tracking-[0.18em] opacity-70">
               <span suppressHydrationWarning>{time ? `${time} WIB` : "WIB"}</span>
               <Link href="/connect-withme">Socials ↗</Link>
             </div>

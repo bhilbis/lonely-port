@@ -25,10 +25,35 @@ export interface ProjectItem {
   category: "web" | "mobile";
   githubUrl?: string;
   demoUrl?: string;
+  /** Internal page with the full write-up. */
+  caseStudyUrl?: string;
   role: string;
 }
 
 export const allProjects: ProjectItem[] = [
+  {
+    id: "aoivest",
+    title: "aoivest",
+    subtitle: "Money & grades for students · Web",
+    year: "2026",
+    hook: "Track pocket money and GPA in one place, with an assistant that drafts and never saves on its own.",
+    description:
+      "aoivest is my own live product: a free web app where Indonesian students track spending and watch their GPA. Type a transaction the way you would text it, check the draft, and the balance only changes once you save.",
+    challenge:
+      "Letting an AI assistant speed up data entry without ever giving it the power to change someone's balance.",
+    architecture:
+      "Next.js App Router with TypeScript, Prisma on PostgreSQL, Google sign-in, and several AI providers behind one fallback layer.",
+    highlights: [
+      "The assistant drafts income, expenses and transfers; only the user can save",
+      "Category budgets that warn before the money runs out",
+      "GPA calculated from credits, with adjustable grade weights",
+    ],
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL"],
+    category: "web",
+    demoUrl: "https://aoivest.app",
+    caseStudyUrl: "/case-study/aoivest",
+    role: "Own product",
+  },
   {
     id: "ticketing-app",
     title: "Ticketing App",
@@ -198,6 +223,20 @@ export const faqItems = [
       "A focused landing page or portfolio takes 1–2 weeks. Full-stack web or mobile MVPs usually take 3–6 weeks depending on scope.",
   },
 ];
+
+/** International format without "+", the way wa.me expects it. */
+const whatsappNumber = "62859183953992";
+
+export const whatsapp = {
+  display: "+62 859-1839-53992",
+  /** Opens a chat with the message already typed; the visitor still sends it. */
+  link: (message: string) =>
+    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
+  messages: {
+    en: "Hi Flexsy, I saw your portfolio at aoixsy.tech and would like to talk about a project.",
+    id: "Halo Flexsy, saya melihat halaman jasa di aoixsy.tech dan ingin membahas sebuah proyek.",
+  },
+};
 
 export const socialLinks = {
   email: "bhilbis123@gmail.com",
