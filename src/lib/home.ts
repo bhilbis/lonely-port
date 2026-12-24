@@ -310,6 +310,13 @@ const id: HomeCopy = {
   ],
   experience: [
     {
+      year: "Kini",
+      title: "Full-Stack Web & IoT Developer",
+      org: "Mayora, lewat outsourcing",
+      description:
+        "Bekerja di bidang automation: membuat aplikasi web full-stack dan IoT, seperti penarik data dari PLC untuk monitoring.",
+    },
+    {
       year: "2025 — Kini",
       title: "Full-Stack Developer",
       org: "Freelance",

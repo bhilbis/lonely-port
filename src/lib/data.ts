@@ -152,6 +152,13 @@ export const interests = [
 
 export const experience = [
   {
+    year: "Now",
+    title: "Full-Stack Web & IoT Developer",
+    org: "Mayora, via outsourcing",
+    description:
+      "Working in automation on full-stack web apps and IoT, such as reading data from PLCs for monitoring.",
+  },
+  {
     year: "2025 — Now",
     title: "Full-Stack Developer",
     org: "Freelance",
