@@ -220,7 +220,7 @@ export const faqItems = [
   {
     question: "How long does a typical project take?",
     answer:
-      "A focused landing page or portfolio takes 1–2 weeks. Full-stack web or mobile MVPs usually take 4–8 weeks depending on scope.",
+      "A one-page site takes 3–5 working days, and a site of up to five pages takes 5–10. The first version of a web app usually takes 2–4 weeks, and a mobile app 3–5 weeks, depending on scope.",
   },
 ];
 
