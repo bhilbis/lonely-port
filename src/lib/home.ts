@@ -312,9 +312,9 @@ const id: HomeCopy = {
     {
       year: "Kini",
       title: "Full-Stack Web & IoT Developer",
-      org: "Mayora, lewat outsourcing",
+      org: "Penempatan di Mayora",
       description:
-        "Bekerja di bidang automation: membuat aplikasi web full-stack dan IoT, seperti penarik data dari PLC untuk monitoring.",
+        "Membangun aplikasi web full-stack dan sistem IoT untuk automation, termasuk penarikan data PLC untuk monitoring.",
     },
     {
       year: "2025 — Kini",

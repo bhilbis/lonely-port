@@ -154,9 +154,9 @@ export const experience = [
   {
     year: "Now",
     title: "Full-Stack Web & IoT Developer",
-    org: "Mayora, via outsourcing",
+    org: "On assignment at Mayora",
     description:
-      "Working in automation on full-stack web apps and IoT, such as reading data from PLCs for monitoring.",
+      "Building full-stack web apps and IoT systems for automation, including pulling data from PLCs for monitoring.",
   },
   {
     year: "2025 — Now",
