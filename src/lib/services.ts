@@ -19,7 +19,7 @@ export const services: {
       "Dasar SEO supaya halaman bisa ditemukan di Google",
     ],
     duration: "1 sampai 2 minggu",
-    price: { todo: "harga mulai untuk website" },
+    price: "Mulai Rp1.500.000 untuk satu halaman, atau Rp3.000.000 untuk website sampai lima halaman",
   },
   {
     name: "Aplikasi web dan dashboard",
@@ -29,8 +29,8 @@ export const services: {
       "Database, API, serta laporan yang bisa diekspor",
       "Asisten AI kalau memang membantu pekerjaan",
     ],
-    duration: "3 sampai 6 minggu untuk versi pertama",
-    price: { todo: "harga mulai untuk aplikasi web" },
+    duration: "4 sampai 8 minggu untuk versi pertama",
+    price: "Mulai Rp7.500.000 untuk satu alur kerja utama dengan login dan panel admin",
   },
   {
     name: "Aplikasi mobile Flutter",
@@ -40,8 +40,8 @@ export const services: {
       "Login, katalog, dan keranjang sesuai kebutuhan",
       "Terhubung ke API yang sudah ada atau yang saya buat",
     ],
-    duration: "3 sampai 6 minggu untuk versi pertama",
-    price: { todo: "harga mulai untuk aplikasi mobile" },
+    duration: "4 sampai 8 minggu untuk versi pertama, di luar masa uji dan pemeriksaan toko aplikasi",
+    price: "Mulai Rp8.000.000 untuk versi Android dengan satu alur utama. Rilis iPhone dan API baru dihitung terpisah",
   },
 ];
 
@@ -54,8 +54,9 @@ export const steps: { name: string; text: Text }[] = [
 
 export const faq: { question: string; answer: Text }[] = [
   { question: "Saya belum punya domain. Bisa dibantu?", answer: "Bisa. Saya bantu memilih dan memasangnya. Domain didaftarkan atas nama Anda." },
-  { question: "Berapa lama pengerjaannya?", answer: "Landing page biasanya 1 sampai 2 minggu. Aplikasi web atau mobile versi pertama biasanya 3 sampai 6 minggu, tergantung lingkupnya." },
-  { question: "Bagaimana pembayarannya?", answer: { todo: "uang muka, termin, dan cara pembayaran" } },
-  { question: "Berapa kali revisi?", answer: { todo: "jumlah revisi yang termasuk" } },
-  { question: "Ada dukungan setelah rilis?", answer: { todo: "lama garansi perbaikan dan biaya perawatan" } },
+  { question: "Berapa lama pengerjaannya?", answer: "Website biasanya 1 sampai 2 minggu. Aplikasi web atau mobile versi pertama biasanya 4 sampai 8 minggu, tergantung lingkupnya. Waktu dihitung sejak uang muka dan bahan seperti teks, foto, dan logo saya terima." },
+  { question: "Apa yang belum termasuk harga?", answer: "Domain, hosting, akun toko aplikasi, dan layanan berbayar lain seperti AI atau pembayaran online. Semuanya atas nama Anda dan dibayar langsung ke penyedianya. Perkiraan biayanya saya tulis di penawaran." },
+  { question: "Bagaimana pembayarannya?", answer: "Lewat transfer bank. Untuk website, 50% di awal dan 50% sebelum rilis. Untuk aplikasi, 40% di awal, 30% saat versi uji pertama bisa dicoba, dan 30% sebelum rilis." },
+  { question: "Berapa kali revisi?", answer: "Tiga putaran revisi sudah termasuk, selama masih dalam lingkup yang disepakati. Fitur atau halaman tambahan saya beri harga dulu sebelum dikerjakan." },
+  { question: "Ada dukungan setelah rilis?", answer: "Ada. Kesalahan pada hasil kerja saya diperbaiki gratis selama 30 hari setelah rilis. Setelah itu, perawatan bulanan bersifat pilihan dan mencakup pembaruan, cadangan data, serta perbaikan kecil: mulai Rp250.000 untuk website dan Rp500.000 untuk aplikasi." },
 ];

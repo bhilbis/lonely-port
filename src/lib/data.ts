@@ -220,7 +220,7 @@ export const faqItems = [
   {
     question: "How long does a typical project take?",
     answer:
-      "A focused landing page or portfolio takes 1–2 weeks. Full-stack web or mobile MVPs usually take 3–6 weeks depending on scope.",
+      "A focused landing page or portfolio takes 1–2 weeks. Full-stack web or mobile MVPs usually take 4–8 weeks depending on scope.",
   },
 ];
 
